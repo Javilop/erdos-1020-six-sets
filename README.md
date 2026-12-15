@@ -1,8 +1,8 @@
 # Six- and seven-sets with no four pairwise disjoint members
 
-**Javi Lopez** · 15 December 2026 · [How to cite](CITATION.cff) · External review pending
+**Javi Lopez** · 15 December 2026 · [How to cite](CITATION.cff) · External peer review pending
 
-[Manuscript](paper.pdf) · [TeX source](paper.tex) · [Six-sets in Lean](formal/Completo.lean) · [Seven-sets in Lean](additional/Remate31.lean) · [Guide to the proofs](formal/LEEME.md)
+[Manuscript](paper.pdf) · [TeX source](paper.tex) · [Six-sets in Lean](formal/Completo.lean) · [Seven-sets in Lean](additional/Conclusion.lean) · [Restricted case from 31](additional/Remate31.lean) · [Guide to the proofs](formal/LEEME.md)
 
 **The result in one example.** From 25 people, how many different groups of six can you list if every choice of four groups must include two with someone in common? The maximum is **102,487**. Choose three people and list every group containing at least one of them. Every optimal list arises this way. If every choice of three people must miss at least one group, the answer drops to **100,947**. Then every optimal list consists of all the groups of six among a fixed set of 23 people.
 
@@ -32,6 +32,19 @@ The ordinary maximum for seven-sets is C(n,7) for n < 28, C(27,7) at n = 28, and
 
 The last formula and the construction using a fixed pair L apply from n = 31. The intervals for 29 and 30 refer only to the **additional cover restriction**. This paper leaves these two restricted maxima undecided. The ordinary maxima are exact for both sizes.
 
+### Where the two constructions cross
+
+The clique has size K = C(4r−1,r). The family of all r-sets meeting a fixed triple has size D(n) = C(n,r) − C(n−3,r). In both ranks D(n) first exceeds K at **n = 4r+1**. It stays ahead because D(n+1) − D(n) = C(n,r−1) − C(n−3,r−1) > 0 for n ≥ 4r. This gives the two branches of the conjectured maximum.
+
+| r | K | D(4r) | D(4r+1) | Between the bounds below | Frankl's bound applies from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 100,947 | 80,332 | 102,487 | **25 ≤ n ≤ 38** | n = 39 |
+| 7 | 888,030 | 703,340 | 902,980 | **29 ≤ n ≤ 45** | n = 46 |
+
+At n = 4r, a uniformly random partition into four r-sets contains at most three members of the family. Averaging gives [Kleitman's bound](https://www.erdosproblems.com/1020) of ¾ C(4r,r) = K. At the other end, [Frankl's Theorem 1.1 (2013)](https://doi.org/10.1016/j.jcta.2013.01.008) gives D(n) as the maximum for n ≥ (2s+1)r − s = 7r−3, where s = 3 is the matching number allowed here.
+
+The two highlighted ranges are covered by this proof and fall between those classical bounds for the ordinary problem. This comparison does not establish priority for each value. The paper discusses an earlier [announcement for n = 29](https://czupor.me/research/erdos-matching-29-point-case/). See also the [provenance notes](#priority-and-provenance) on a broader claim.
+
 ### Counts and stability
 
 The paper counts labelled maximizers and families in specified upper layers. For example, on 25 points there are exactly **2300 C(102487,m) + 300 C(100947,m)** families of m six-sets with no four pairwise disjoint members, for every m ≥ 100800. A binomial coefficient with bottom index exceeding its top index is zero. On 30 points we count all families of at least 1,123,630 seven-sets. This covers the top 24,141 admissible sizes. On 31 points we count all families of at least 1,391,272 seven-sets. Exactly 15,966,779,400 families of that size have no covering triple.
@@ -50,6 +63,18 @@ For ranks 3 to 6 we determine the sharp uniform constants for distance to a unio
 * [Remate31](additional/Remate31.lean) lowers the restricted threshold from 32 to 31, counts every maximizer at 31, and extends the count on 30 points by 5,577 sizes. See [the guide](additional/README.md) for the finite check on 29 points and [CuentasTotales](additional/CuentasTotales.lean) for the count on 25 points.
 
 ## Reproduction
+
+### Public Lean build
+
+[Public run](https://github.com/Javilop/erdos-1020-six-sets/actions/runs/49543757657) · [Source commit 2191758](https://github.com/Javilop/erdos-1020-six-sets/commit/2191758237a9c33f36eb29c2670edd63911321a3) · [Workflow runs](https://github.com/Javilop/erdos-1020-six-sets/actions/workflows/lean.yml)
+
+The [GitHub Actions workflow](.github/workflows/lean.yml) rebuilds the 1,502 project modules from source. It uses the official Lean 4.33.1 release, the pinned Mathlib dependencies and the upstream library cache. No project objects are reused from earlier runs. Jobs share compiled modules within one run. The build checks their source and object hashes before using them.
+
+The final job compiles [Conclusion](additional/Conclusion.lean) and [Remate31](additional/Remate31.lean), then replays both modules with `leanchecker`. It prints the types and axioms of `Four.Article.seven_literal`, `Four.Article.erdos_1020_7_4`, `Four.Article.seven_cases` and all twelve theorems in `Remate31`. The run summary contains the axiom lists. The `axiom-report` artifact also includes the full project inventory. The separate local procedure below replays every module.
+
+[Erdős Problem a Day](https://erdosproblemaday.com/submission/h3tfed) independently rebuilt the ordinary rank-six result. Its 15 December 2026 review marked that case verified and left rank seven, the covering variant and the counts unchecked. This is a partial result on #1020. The general conjecture remains open.
+
+### Local checks
 
 Use Python 3.11 or later with assertions enabled. Start at the package root.
 
