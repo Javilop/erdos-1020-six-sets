@@ -1,0 +1,89 @@
+name: Lean proof verification
+# Long-running full build. Start manually from Actions on the published branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  common:
+    name: Shared imports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: common
+
+  first:
+    name: ${{ matrix.group }} (first part)
+    needs: common
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [Impia, Impib, Impob, ImpoutCPlus, PresentResult, AbsentResult]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}-first
+
+  second:
+    name: ${{ matrix.group }} (second part)
+    needs: first
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [Impia, Impib, Impob, ImpoutCPlus, PresentResult, AbsentResult]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+          continuation: 'true'
+
+  parallel:
+    name: ${{ matrix.group }}
+    needs: common
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [ImpinAPlus, ImpinCPlus, ImpoutBPlus, Caso6, links, auxiliary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+
+  report:
+    name: Conclusion, Remate31 and final axiom log
+    needs: [second, parallel]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: report
