@@ -66,7 +66,9 @@ For ranks 3 to 6 we determine the sharp uniform constants for distance to a unio
 
 ### Public Lean build
 
-[Public run](https://github.com/Javilop/erdos-1020-six-sets/actions/runs/49543757657) · [Source commit 2191758](https://github.com/Javilop/erdos-1020-six-sets/commit/2191758237a9c33f36eb29c2670edd63911321a3) · [Workflow runs](https://github.com/Javilop/erdos-1020-six-sets/actions/workflows/lean.yml)
+[Rank-seven statements and axioms](ci/results/49543757657/rank-seven.txt) · [All 539 axiom queries](ci/results/49543757657/all-axioms.txt) · [Build inventory](ci/results/49543757657/build.json) · [Summary](ci/results/49543757657/summary.txt)
+
+All 20 jobs in the [public run](https://github.com/Javilop/erdos-1020-six-sets/actions/runs/49543757657) passed on 15 December 2026 at [commit 2191758](https://github.com/Javilop/erdos-1020-six-sets/commit/2191758237a9c33f36eb29c2670edd63911321a3). The Lean sources match [v1.0.0](https://github.com/Javilop/erdos-1020-six-sets/releases/tag/v1.0.0). Each of the 15 rank-seven declarations checked in the final job uses only `propext`, `Classical.choice` and `Quot.sound`. The four files above are unmodified copies of the `axiom-report` artifact.
 
 The [GitHub Actions workflow](.github/workflows/lean.yml) rebuilds the 1,502 project modules from source. It uses the official Lean 4.33.1 release, the pinned Mathlib dependencies and the upstream library cache. No project objects are reused from earlier runs. Jobs share compiled modules within one run. The build checks their source and object hashes before using them.
 
@@ -126,7 +128,7 @@ The shift module adapts work by Daniel-Antoniu Bence-Muk under the included MIT 
 
 ## Citation and licenses
 
-Javi Lopez (2026). *Six- and seven-sets with no four pairwise disjoint members*. Working paper, version 1.0.0.
+Javi Lopez (2026). *Six- and seven-sets with no four pairwise disjoint members*. Working paper, version 1.0.0. [Archived manuscript at AIRR](https://airr.science/papers/ARR-2026-0GVZZ1QN729CJ8KD/versions/v1/).
 
 Please identify the version or commit when citing a calculation. The [citation file](CITATION.cff) gives the preferred reference to the paper. No peer review or journal acceptance is implied.
 

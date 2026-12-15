@@ -1,0 +1,60 @@
+Four.Article.seven_literal (n : ℕ) :
+  IsGreatest {m | ∃ F, (∀ a ∈ F, a.card = 7) ∧ SevenCheck.overlap F ∧ F.card = m}
+    (if n < 28 then n.choose 7 else max (Nat.choose 27 7) (n.choose 7 - (n - 3).choose 7))
+'Four.Article.seven_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.erdos_1020_7_4 {n : ℕ} (hn : 27 ≤ n) :
+  Erdos1020.f n 7 4 = max (Nat.choose 27 7) (n.choose 7 - (n - 4 + 1).choose 7)
+'Four.Article.erdos_1020_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.seven_cases {n : ℕ} (hn : 29 ≤ n) (F : Finset (Finset (Fin n))) (h : ∀ a ∈ F, a.card = 7)
+  (o : SevenCheck.overlap F) :
+  F.card = n.choose 7 - (n - 3).choose 7 ↔ ∃ C, C.card = 3 ∧ ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 7 ∧ ∃ p ∈ a, p ∈ C
+'Four.Article.seven_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.finiteLink : Four.Next.Window.LinkClaim
+'Four.Article.finiteLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.exact31 : Four.Restricted 31 7
+'Four.Article.exact31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.boundary31 :
+  Four.coveredOut 31 7 = 1391272 ∧ (Four.restrictedLayer 31 7 (Four.coveredOut 31 7)).card = 15966779400
+'Four.Article.boundary31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.labelled31 {m : ℕ} (hm : 1391272 ≤ m) :
+  (Four.Next.allAt 31 7 m).card = 4495 * Nat.choose 1445535 m + if m = 1391272 then 15966779400 else 0
+'Four.Article.labelled31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.value_from31 {n : ℕ} (hn : 31 ≤ n) :
+  IsGreatest {b | ∃ F, (∀ a ∈ F, a.card = 7) ∧ SevenCheck.overlap F ∧ SevenCheck.no_three F ∧ F.card = b}
+    (n.choose 7 - (n - 3).choose 7 + 1 - (n - 10).choose 6)
+'Four.Article.value_from31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.classify_from31 {n : ℕ} (hn : 31 ≤ n) (F : Finset (Finset (Fin n))) :
+  (∀ a ∈ F, a.card = 7) ∧
+      ¬F.HasHypergraphMatching 4 ∧
+        (∀ (C : Finset (Fin n)), C.card = 3 → ∃ a ∈ F, Disjoint a C) ∧ F.card = Four.coveredOut n 7 ↔
+    ∃ L c E,
+      L.card = 2 ∧
+        c ∉ L ∧
+          E.card = 7 ∧
+            Disjoint E (insert c L) ∧
+              ∀ (a : Finset (Fin n)), a ∈ F ↔ a.card = 7 ∧ (¬Disjoint a L ∨ c ∈ a ∧ ¬Disjoint a E ∨ a = E)
+'Four.Article.classify_from31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.three_from31 {n : ℕ} (hn : n = 28 ∨ 31 ≤ n) :
+  Four.exactlyThree n 7 = Four.fkValue n 7 ∧
+    Four.exactlyThree n 7 = Four.coveredOut n 7 ∧
+      ∀ (F : Finset (Finset (Fin n))),
+        (∀ a ∈ F, a.card = 7) ∧
+            F.HasHypergraphMatching 3 ∧
+              ¬F.HasHypergraphMatching 4 ∧
+                (∀ (C : Finset (Fin n)), C.card = 3 → ∃ A ∈ F, Disjoint A C) ∧ F.card = Four.exactlyThree n 7 ↔
+          Four.Models F 7
+'Four.Article.three_from31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.nontrivial_count_from31 {n : ℕ} (hn : 31 ≤ n) :
+  (Four.restrictedLayer n 7 (Four.coveredOut n 7)).card = n.choose 2 * ((n - 2) * (n - 3).choose 7)
+'Four.Article.nontrivial_count_from31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.count_from31 {n m : ℕ} (hn : 31 ≤ n) (hm : Four.expected n 7 ≤ m) :
+  (Four.Next.allAt n 7 m).card =
+    n.choose 3 * (Four.star n 7).choose m + if m = Four.expected n 7 then Four.population n 7 else 0
+'Four.Article.count_from31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.improved_margin30 : Four.Next.margin7 30 24141
+'Four.Article.improved_margin30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.restricted_upper30 {F : Four.Family 30} (L : Four.Legal F 7) (large : Four.LargeCover F) :
+  Finset.card F ≤ 1123629
+'Four.Article.restricted_upper30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Article.labelled30 {m : ℕ} (hm : 1123630 ≤ m) : (Four.Next.allAt 30 7 m).card = 4060 * Nat.choose 1147770 m
+'Four.Article.labelled30' depends on axioms: [propext, Classical.choice, Quot.sound]
