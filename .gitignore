@@ -1,0 +1,23 @@
+# Build artifacts and caches
+.lake/
+.lean/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+*.toc
+*.synctex.gz
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+.venv/
+cuatro/elementos
+cuatro/segundo

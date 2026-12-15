@@ -1,0 +1,47 @@
+r 2 n 16 branches 1 assignments 1 ceiling 32
+r 2 n 26 branches 1 assignments 1 ceiling 55
+r 3 n 13 branches 1 assignments 1 ceiling 164
+r 3 n 14 branches 2 assignments 2 ceiling 181
+r 3 n 15 branches 2 assignments 2 ceiling 202
+r 3 n 16 branches 2 assignments 3 ceiling 229
+r 3 n 26 branches 1 assignments 1 ceiling 693
+r 4 n 17 branches 1 assignments 1 ceiling 1364
+r 4 n 18 branches 3 assignments 4 ceiling 1574
+r 4 n 19 branches 2 assignments 2 ceiling 1840
+r 4 n 20 branches 2 assignments 2 ceiling 2179
+r 4 n 26 branches 1 assignments 1 ceiling 5415
+r 5 n 21 branches 3 assignments 4 ceiling 11627
+r 5 n 22 branches 3 assignments 4 ceiling 13775
+r 5 n 23 branches 2 assignments 2 ceiling 16780
+r 5 n 26 branches 1 assignments 1 ceiling 29751
+r 6 n 25 branches 4 assignments 8 ceiling 100946
+r 6 n 26 branches 3 assignments 4 ceiling 123095
+r 3 Pascal base 19 178 716
+r 3 supports 78 last level 165 digits in count 2
+r 3 sharp 113 deficit threshold 2 max deletions 0
+r 3 n 13 B 166 clique 165 A2 161 HM 146 mean bound at q >= 2 is 9983/143
+r 3 n 14 B 199 clique 165 A2 182 HM 172 mean bound at q >= 17 is 182/17
+r 3 n 15 B 235 clique 165 A2 203 HM 200 mean bound at q >= 32 is 371/52
+r 3 n 16 B 274 clique 165 A2 224 HM 230 mean bound at q >= 44 is 355/56
+r 4 Pascal base 19 232 1256 3827
+r 4 supports 136 last level 1363 digits in count 9
+r 4 sharp 502/7 deficit threshold 17 max deletions 2
+r 4 n 17 B 1379 clique 1365 A2 1330 HM 1260 mean bound at q >= 17 is 98828/1445
+r 4 n 18 B 1695 clique 1365 A2 1575 HM 1531 mean bound at q >= 120 is 3457/272
+r 4 n 19 B 2056 clique 1365 A2 1841 HM 1837 mean bound at q >= 215 is 376729/41667
+r 4 n 20 B 2465 clique 1365 A2 2128 HM 2180 mean bound at q >= 285 is 27665/3249
+r 5 Pascal base 19 267 1679 6000 11885
+r 5 supports 210 last level 11610 digits in count 60
+r 5 sharp 2963/51 deficit threshold 172 max deletions 18
+r 5 n 21 B 11781 clique 11628 A2 11340 HM 11067 mean bound at q >= 172 is 2487/43
+r 5 n 22 B 14706 clique 11628 A2 13776 HM 13706 mean bound at q >= 930 is 24009/1705
+r 5 n 23 B 18145 clique 11628 A2 16541 HM 16781 mean bound at q >= 1364 is 7450559/603911
+r 6 Pascal base 19 302 2163 8865 20229 6853
+r 6 supports 300 last level 100800 digits in count 482
+r 6 sharp 3953/77 deficit threshold 1688 max deletions 147
+r 6 n 25 B 102487 clique 100947 A2 98560 HM 98120 mean bound at q >= 1688 is 99615431/1941200
+r 6 n 26 B 129283 clique 100947 A2 121702 HM 123096 mean bound at q >= 6187 is 322549/17485
+r 3 partition 12 edges 165 irregular 0 minimum 4 forced 22 incidences 1848 factor 419/27
+r 4 partition 16 edges 1365 irregular 1 minimum 15 forced 140 incidences 69300 factor 1897/82
+r 5 partition 20 edges 11628 irregular 15 minimum 52 forced 969 incidences 2909907 factor 7187/180
+r 6 partition 24 edges 100947 irregular 171 minimum 140 forced 7084 incidences 131507376 factor 30391/335

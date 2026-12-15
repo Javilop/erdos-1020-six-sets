@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript by Javi Lopez and identify the revision of the proof software that you checked."
+title: "Six- and seven-sets with no four pairwise disjoint members — Lean proofs and verification software"
+authors:
+  - family-names: Lopez
+    given-names: Javi
+type: software
+version: "1.0.0"
+license: MIT
+keywords:
+  - extremal set theory
+  - Erdős matching conjecture
+  - matching number
+  - formal proofs
+  - Lean 4
+abstract: >-
+  Formal proofs, exact arithmetic checks and certificates for the four-disjoint-set case
+  at ranks three through seven. The manuscript includes equality cases, sharp stability
+  constants and a separate relaxation for real weights. Original software is under
+  MIT. Third-party material retains its upstream licenses.
+preferred-citation:
+  type: unpublished
+  title: "Six- and seven-sets with no four pairwise disjoint members"
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Working paper with Lean proofs and exact certificates. External review pending."

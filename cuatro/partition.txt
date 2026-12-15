@@ -1,0 +1,7 @@
+r=2  profiles=3+2  rows=1  upper=lower=3
+r=3  profiles=10+6  rows=9  upper=lower=187/37
+r=4  profiles=34+20  rows=37  upper=lower=7
+r=5  profiles=117+69  rows=151  upper=lower=9
+r=6  profiles=411+241  rows=558  upper=lower=11
+r=7  profiles=1464+854  rows=1994  upper=lower=13
+36 mutations rejected

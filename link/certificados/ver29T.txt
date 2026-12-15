@@ -1,0 +1,6 @@
+Mon Dec 14 23:28:46 UTC 2026
+ok High.txt.gz P [12103] N [] tipos [29531, 281, 1297, 638, 6514, 3147, 6426, 8, 281, 34, 766] filas 48923 premio 24139010000000 D 1000000000
+ok Low.txt.gz P [12705] N [12103] tipos [25033, 85, 174, 0, 639, 3297, 7225, 0, 0, 1, 0] filas 36454 premio 24139010000000 D 1000000000
+r=6 conjuntos=475020 fijos individuales=124337 grupos=33137 filas=48923 permutaciones=8192 instancias=400777216 rama=yes cota=220650 OK
+r=6 conjuntos=475020 fijos individuales=199296 grupos=33137 filas=36454 permutaciones=8192 instancias=298631168 rama=no cota=220650 OK
+Mon Dec 14 23:29:09 UTC 2026

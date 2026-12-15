@@ -1,0 +1,1 @@
+r=4 conjuntos=2380 fijos individuales=340 grupos=780 filas=1394 permutaciones=32 instancias=44608 máximo=1379 OK

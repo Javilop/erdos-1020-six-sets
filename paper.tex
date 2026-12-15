@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{blueblack}{HTML}{183348}
+\definecolor{accent}{HTML}{106454}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{tikz}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dist}{\mathop{\rm dist}}
+\newcommand{\ov}{\overline}
+\newcommand{\vc}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\ground}[1]{[#1]}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\usepackage{enumitem}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{accent}{\textsc{Version 1.0.0, external review pending}}}
+\rhead{\small\textcolor{blueblack}{Four disjoint sets in ranks six and seven}}
+\lfoot{\small\textcolor{blueblack}{Working paper \enspace/\enspace 15 December 2026}}
+\rfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PL}{\mathcal P}
+\newcommand{\Pa}{\mathcal A}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{3.3pt}
+\raggedbottom
+\hypersetup{pdfauthor={Javi Lopez},pdftitle={Six- and seven-sets with no four pairwise disjoint members},pdfsubject={Erdős matching conjecture, ranks six and seven and matching number at most three}}
+\begin{document}
+
+\begin{flushleft}
+{\footnotesize\sffamily\color{accent}\bfseries EXTREMAL SET THEORY \quad / \quad WORKING PAPER}\\[11pt]
+{\fontsize{24}{29}\selectfont\bfseries\color{blueblack} Six- and seven-sets with no four\\[2pt] pairwise disjoint members\par}
+\vspace{2pt}
+{\large Exact bounds, equality cases and quantitative stability}\\[7pt]
+{\normalsize\bfseries Javi Lopez}\hspace{8pt}{\small\color{accent}AI-assisted research \quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\hfill{\small\sffamily\href{https://github.com/Javilop/erdos-1020-six-sets}{github.com/Javilop/erdos-1020-six-sets}}
+\end{flushleft}
+\vspace{0.25em}
+\begin{abstract}
+We prove the Erdős matching formula and classify all maximizers for families of six-sets and of seven-sets with no four pairwise disjoint members, for every ground-set size. On $25$ points the maximum for six-sets is $102{,}487$. If no three points cover the family, it falls to $100{,}947$. Under this restriction we determine the maximum and all equality cases for $3\le r\le6$ and $n\ge4r$, and for $r=7$ at $n=28$ and all $n\ge31$. These give instances of Conjecture~3 of Frankl and Kupavskii. We count labelled families near the maximum. For $3\le r\le6$ we also determine the best uniform constants for distance to a union of three stars. The proof combines shifting, integer certificates compressed by adjacent swaps, and counts of missing sets. For a related problem on real weights at $n=4r$ we obtain sharp constants through rank seven and a quadratic bound in every rank.
+\end{abstract}
+
+\section{Statement}
+Use $[n]=\{0,\ldots,n-1\}$. For $r\ge1$, an $r$-graph is a family $\F\subseteq\binom{[n]}r$. Its matching number $\nu(\F)$ is the largest size of a pairwise disjoint subfamily. A cover is a set meeting every member. The smallest cover size is $\tau(\F)$. For a triple $C\subseteq[n]$ put
+\[
+  \D_C=\{a\in\tbinom{[n]}r:a\cap C\ne\varnothing\},
+  \qquad B(n,r)=|\D_C|=\binom nr-\binom{n-3}r .
+\]
+Write $\D=\D_{\{0,1,2\}}$. Both $\D$ and the complete $r$-graph on $4r-1$ points have matching number at most three.
+
+\begin{theorem}\label{main}
+For $3\le r\le7$, the maximum of $|\F|$ under $\nu(\F)\le3$ is
+\[
+\begin{cases}
+  \binom nr, & n<4r,\\
+  \binom{4r-1}r, & n=4r,\\
+  B(n,r), & n\ge4r+1.
+\end{cases}
+\]
+At $n=4r$ the only extremizers are the complete families on $4r-1$ points. For $n>4r$ they are precisely the families $\D_C$.
+\end{theorem}
+
+For $n\ge4r-1$ this gives the maximum of the two usual construction sizes. Indeed both constructions are available, and one achieves the displayed upper bound. In the notation of \cite{erdos} this paper deals with $f(n;r,4)$, in particular $f(n;6,4)$ and $f(n;7,4)$. Sections~\ref{seven} and~\ref{sevenstep} treat rank seven.
+
+\newpage
+\section{Sharp stability and scope}
+A family is \emph{shifted} if replacing a point by a smaller unused point in a member always gives another member. Distance is symmetric difference cardinality. A deletion and an insertion count as two changes. For $n\ge4r$ put
+\[
+ q=B(n,r)-|\F|,\qquad G(n,r)=\binom{n-r-3}{r-1}.
+\]
+\begin{theorem}\label{best}
+For $3\le r\le6$, $n\ge4r+1$ and $\nu(\F)\le3$,
+\begin{equation}\label{sharp}
+ \min_{|C|=3}|\F\triangle\D_C|\le K_r q,
+ \qquad K_r=1+\frac{2\binom{4r-4}r}{B(4r+1,r)-\binom{4r-1}r}.
+\end{equation}
+For each $r$ the constant $K_r$ is optimal uniformly in $n$. For $q>0$, equality holds precisely when $n=4r+1$ and $\F$ consists of all $r$-sets on $4r-1$ of the points.
+\end{theorem}
+The lower bound comes from the complete family on $4r-1$ of $4r+1$ points. A best triple lies in its support and leaves $\binom{4r-4}r$ members untouched. If $e$ members of a family avoid a triple, the distance to the associated star is $q+2e$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $n$ & $\binom{4r-1}r$ & $B(n,r)$ & Clique deficit & $K_r$\\
+\midrule
+3&13&165&166&1&113\\
+4&17&1,365&1,379&14&$502/7$\\
+5&21&11,628&11,781&153&$2963/51$\\
+6&25&100,947&102,487&1,540&$3953/77$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We first prove two coarser estimates with considerably shorter certificates. The first uses a specified triple and is the basis for the ordinary matching bound.
+\begin{proposition}\label{stab}
+Under the same hypotheses,
+\begin{align}
+  |\F\triangle\D|&\le 200q &&\text{if $\F$ is shifted},\label{shift}\\
+  2G(n,r)&\le201q &&\text{if $\tau(\F)>3$}.\label{nontriv}
+\end{align}
+\end{proposition}
+
+The quantitative step in Theorem~\ref{best} uses two further facts. Under the cover restriction we can compute the exact minimum deficit. On $4r+1$ points a family very near this restricted optimum must already lie in a complete family on $4r-1$ points. This last assertion needs to survive the reversal of shifts.
+
+\newpage
+\section{The covering-number restriction}
+Write $\mathcal K$ for all $r$-sets on a fixed set of $4r-1$ points. Let $\mathcal A_2$ consist of all $r$-sets using at least two of seven fixed points. Fix three points $a,b,c$ and an $r$-set $E$ disjoint from them. Let $\mathcal H$ consist of
+\begin{itemize}[leftmargin=1.5em,itemsep=0pt]
+\item all $r$-sets meeting $L=\{a,b\}$,
+\item all remaining $r$-sets containing $c$ and meeting $E$, and $E$ itself.
+\end{itemize}
+For $r=3$ we also use $\mathcal H'$ with the same full stars through $a,b$ and all remaining triples using at least two points of a fixed triple outside $L$.
+
+\begin{theorem}\label{second}
+Suppose $3\le r\le6$, $n\ge4r$, $\nu(\F)\le3$ and $\tau(\F)>3$. The following table gives all maximizers up to relabelling. The last column also permits $\mathcal H'$ in rank three.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & $\mathcal K$ & $\mathcal A_2$ & $\mathcal H$\\
+\midrule
+3&$12,13$&$14,15$&$n\ge16$\\
+4&$16,17$&$18,19$&$n\ge20$\\
+5&$20,21$&$22$&$n\ge23$\\
+6&$24,25$&none&$n\ge26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+The sizes are $\binom{4r-1}r$, $\sum_{j=2}^r\binom7j\binom{n-7}{r-j}$ and $B(n,r)-G(n,r)+1$. The last is also $|\mathcal H'|$ when $r=3$. In $\mathcal H$ and $\mathcal H'$ the members outside $L$ form an intersecting family with no common point. A cover of size three would have to contain $L$ and then cover the rest with one point.
+
+Conjecture~3 of~\cite{fk} compares $|\mathcal H|$ with $|\mathcal A_i|$ for $2\le i\le r$, where $\mathcal A_i$ requires at least $i$ points in $[4i-1]$. In particular $\mathcal A_r=\mathcal K$ for a suitable support. Four disjoint members would use $4i$ of these points. Deleting any triple still leaves at least $4i-4\ge i$ such points, so some member misses the triple. Thus all candidates are admissible. The conjecture requires $\nu=3$. Every maximizer here has $\nu=3$, since adding a missing $r$-set preserves $\tau>3$ and must create a four-matching. A missing set exists because $n\ge4r$. This proves the claimed instances of~\cite[(21)]{fk} with either convention.
+
+\paragraph{Related work.}
+For large $n$ see also Frankl and Kupavskii, \href{https://arxiv.org/abs/1607.06126}{Theorem~3 of a companion paper}. Guo, Lu and Mao~\cite{glm} prove the covering bound in rank three for sufficiently large $n$. For a general two-size reduction see Hou, Hu and Liu~\cite{hhl}. Bence-Muk~\cite{bm} uses certified inequalities on shifted families for three forbidden sets. We use four copies, compress rows by coupled swaps, and certify positive residual coefficients. Jung~\cite{jung} obtained both rank-five maxima for all relevant $n$, with the ordinary equality cases and the equality cases under the cover restriction up to $21$ points. For $n\ge22$, see our classification and the explicit answer to Jung’s question in Section~\ref{numsec}. Section~\ref{prior} checks another route to the ordinary maximum via Open Math Agents~\cite{omaa,omab}. We claim no historical priority.
+
+A broader formula would imply both critical values at $(n,r)=(25,6),(29,7)$. It is stated in Lemma~1 of Blinovsky~\cite{blin}. At $(25,6)$ the candidates are $102{,}487$, $98{,}560$, $97{,}020$, $96{,}460$, $96{,}900$ and $100{,}947$. We do not rely on that argument. We have been unable to justify the reduction to one-step weight functions there. The six-set calculation is checked in \texttt{Precedente.lean}.
+\newpage
+\section{Shifts, deadlines and the induction}
+\label{shiftsec}
+Fix $i<j$. On each member containing $j$ and avoiding $i$, replace $j$ by $i$ if the result was absent. This simultaneous operation preserves cardinality. A four-matching created by the shift would use exactly one new edge, containing $i$. Revert that edge if $j$ is unused. Otherwise the surviving edge through $j$ also had a version through $i$ before the operation. Switching the two labels in these two edges recovers an old matching. Each effective operation strictly lowers the sum of all point labels over the family. We can therefore reach a shifted family while preserving the ban on four disjoint members.
+
+For two $r$-sets write $a\preceq b$ if each coordinate of $a$ in increasing order is at most the corresponding coordinate of $b$. Equivalently, $|a\cap[t]|\ge|b\cap[t]|$ at every $t$. If $b$ belongs to a shifted family then so does $a$. To see this, reduce differing coordinates in order, from the first to the last.
+
+\begin{lemma}[Deadline test]\label{dead}
+For $r$-sets $a_1,\ldots,a_4$, possibly repeated, there exist disjoint $b_i\preceq a_i$ if and only if
+\[
+  \sum_{i=1}^{4}|a_i\cap[t]|\le t\qquad (0\le t\le n).
+\]
+\end{lemma}
+\begin{proof}
+Disjointness gives necessity by prefix domination. For sufficiency, sort the $4r$ occurrences, breaking ties in a fixed order. The occurrence at position $h$, counted from zero, is at least $h$. Otherwise at least $h+1$ occurrences are in $[h]$. Assign point $h$ to the set supplying that occurrence. The assigned points are distinct and respect each coordinate bound.
+\end{proof}
+Consequently a shifted family of matching number at most three cannot contain every distinct set on a passing list. For example, four copies of $\{3,7,11\}$ pass. They give the four disjoint triples $\{j,4+j,8+j\}$ for $0\le j<4$. The single triple on the list is forbidden.
+
+\paragraph{The boundary.}
+For $n<4r$ all $r$-sets may be used. For $n=4r$ partition the ground set uniformly into four $r$-sets. The expected number in $\F$ is $4|\F|/\binom{4r}r\le3$, giving the bound $\binom{4r-1}r$. The family avoiding a fixed point attains it.
+
+\paragraph{Rank two.}
+We need the shifted estimate only for $n\ge13$. The four pairs $\{i,7-i\}$, $0\le i\le3$, are disjoint, so at least one is absent. If the absent pair has $i=3$, the family lies in $\D$. For $i=0,1,2$ forbidding all pairs above the missing one gives $21,n+9,2n$ as respective upper bounds. Each satisfies $200(B-|\F|)\ge B+|\F|$ for $n\ge13$, where $B=3n-6$.
+
+\newpage
+\paragraph{From a single size to all larger ground sets.}
+For a shifted family on $n>4r+1$ points, decompose at the last point into the deletion $\F_0$ and the link $\F_1$ on $n-1$ points. Thus $\F_0$ avoids the point, and $\F_1$ is obtained by removing it from the sets that contain it. These families are shifted. If the link had four disjoint members, we could add four distinct unused points, one per member, and get a matching in $\F$ by shifting. There are $n-4(r-1)\ge4$ possible points, including the last one. Hence both families have matching number at most three.
+
+The split preserves the first three centres, so distances add. Deficits add as well since
+\[
+ B(n,r)=B(n-1,r)+B(n-1,r-1).
+\]
+Thus~\eqref{shift} follows by induction on $r$ and then $n$ once the four cases $n=4r+1$, $3\le r\le6$, are checked. Together with shifting and the constructions, this proves the size claims of Theorem~\ref{main} through rank six. Equality before shifting needs a separate argument in Section~\ref{cover}.
+
+\section{Nonnegative sums of local inequalities}
+\label{local}
+Fix $n=4r+1$. For each $r$-set $a$ write $x_a=\one_{\{a\in\F\}}$. Use the coordinates
+\[
+ z_a=\begin{cases}1-x_a&a\in\D,\\ x_a&a\notin\D.\end{cases}
+\qquad
+ s_a=\begin{cases}1&a\in\D,\\-1&a\notin\D.\end{cases}
+\]
+They satisfy $\sum_a s_a z_a=q$ and $\sum_a z_a=|\F\triangle\D|$. Call sets inside $\D$ interior and other sets exterior.
+
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item If four copies of $a$ pass Lemma~\ref{dead}, then $a$ is exterior and $z_a=0$. Indeed a hit on $[3]$ would violate the length-three test.
+\item If $a\preceq b$ and both are interior then $z_a\le z_b$. If both are exterior then $z_b\le z_a$.
+\item Take an exterior $u$ and $t$ interior entries $v_1,\ldots,v_t$, where $1\le t\le3$. If positive multiplicities summing to four give a passing list, then
+\[
+ z_u-\sum_{j=1}^t z_{v_j}\le0.
+\]
+If $u$ is present, at least one interior entry is missing. Multiplicity contributes to the deadline test only. If some entries happen to coincide, counting their nonnegative deficits more than once still gives a valid inequality.
+\end{enumerate}
+Each row of the next certificate is an average of one of these inequalities. It therefore also holds for fractional coordinates subject to the same local tests and $0\le z_a\le1$.
+
+\newpage
+\section{Coupled swaps}
+\label{blocksec}
+Split $[n]$ into three singleton blocks, $2r-3$ consecutive pairs and four final singleton blocks. A profile lists the number of selected points in each block. Enumerate profiles of sum $r$ that respect all capacities, in increasing lexicographic order from index zero. If a profile $p$ takes exactly one point in $j(p)$ pairs, it represents $w_p=2^{j(p)}$ sets. Write $Z_p$ for the average of their $z$-coordinates. The sign $s_p$ is determined by the first three blocks.
+
+To lift a row on profiles to actual sets, take one fair bit per pair, independently between pairs. An entry taking one point in a pair uses the bit to choose its position. Each entry may complement this bit according to a fixed rule for that pair. Each marginal is uniform on the represented sets. Multiple copies of a single entry must choose the same set. Two distinct entries of the row may use different rules even if their profiles are identical.
+
+\begin{lemma}\label{couple}
+For an order row it suffices to check domination at all block endpoints, using common bits for both entries. For a deadline row, let $H$ before a block denote the number of points already passed minus total prior occupancy with multiplicity. On a singleton of occupancy $b$ require $b\le H+1$. On a pair let $f$ count copies taking both points, and let $b$ count copies taking one. A coupling of the form above passes every bit assignment if in each pair one can choose a subcollection of the partial entries, of total multiplicity $a$, with
+\[
+ f+\max(a,b-a)\le H+1,\qquad 2f+b\le H+2.
+\]
+\end{lemma}
+
+\begin{proof}
+For order, within a pair the selected subsets of sizes zero, one and two are nested under the common-bit choice. The intermediate difference of prefix counts lies between the endpoint differences. For deadlines, complement precisely the bits of the selected partial entries. The occupancy at the first point is then $f+a$ or $f+b-a$, and at the end it totals $2f+b$. The new slack is independent of the bit, so the choices are independent between blocks.
+\end{proof}
+
+For instance, take three entries with multiplicities $(2,1,1)$, all selecting one point of the same pair. With $H=1$, the first point can support two copies. Complement both single-multiplicity entries against the doubled one. Either orientation gives exactly two at the first point. Synchronizing all three would allow four copies and fail the test.
+
+For a zero profile use the same test with one entry of multiplicity four. Its value is fixed to zero. A row is always justified by the concrete instances in its own coupling. There is no assumption that membership in $\F$ is constant across a profile.
+
+\newpage
+\section{The four finite certificates}
+\label{finite}
+Set $D=10^8$. Start with $c_p=D s_p w_p$. For each row
+\[
+ Z_u-\sum_{j=1}^t Z_{v_j}\le0
+\]
+of integer weight $h>0$, add $h$ to $c_u$ and subtract $h$ from each $c_{v_j}$. Include every occurrence. The scalar product with $Z$ can only decrease. If $c_p\ge d w_p$ for all profiles not fixed to zero, then
+\[
+  Dq\ \ge\ \sum_p c_p Z_p\ \ge\ d \sum_p w_p Z_p
+      \ =\ d\,|\F\triangle\D|.
+\]
+For fractional coordinates the last expression means the corresponding $\ell^1$ distance. The four certificates in Table~\ref{tabstrong} have $d=500{,}000$. This proves~\eqref{shift} on each critical ground set and, by Section~\ref{shiftsec}, throughout the claimed range.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & $n$ & $r$-sets & Profiles & Fixed profiles & Rows & Instances\\
+\midrule
+3&13&286&147&25&397&3,176\\
+4&17&2,380&780&103&2,395&76,640\\
+5&21&20,349&4,256&459&12,995&1,663,360\\
+6&25&177,100&23,653&2,156&58,347&29,873,664\\
+\bottomrule
+\end{tabular}
+\caption{Certificates with factor $200$, files ending in \texttt{m.txt.gz}. An instance is one row with a fixed global choice of swap bits. Counts include multiplicity.}\label{tabstrong}
+\end{table}
+
+\paragraph{Example of the arithmetic for rank six.}
+The $2{,}156$ fixed profiles in Table~\ref{tabstrong} represent $17{,}710$ sets. The certificate uses $16{,}183$ order rows, $4{,}738$ two-entry rows, $34{,}241$ three-entry rows and $3{,}185$ four-entry rows. The minimum of $c_p-dw_p$ over the free profiles is exactly zero. The initial weights on the two sides have opposite signs. The final test is coordinatewise, including at the free exterior profiles.
+
+\paragraph{Independent calculation on actual sets.}
+A second implementation starts at $\pm 2^{2r-3} D$ on each actual set. It enumerates the bit choices, expands each row and checks its validity by counting prefix occupancies on individual sets. A profile occurs uniformly over its $w_p$ members. Thus the required final coefficient per free set in this calculation is $2^{2r-3}d$. This check does not need the profile coefficient updates of the first program. Both checkers use integer arithmetic throughout verification. Floating point optimization was used only to find candidate rows and weights.
+
+\newpage
+\section{Removing the order assumption}\label{cover}
+Shifting can reduce the covering number. We give the reduction needed to handle this point, adapting the argument for the nonshifted case in Section~2.3 of Frankl and Kupavskii~\cite{fk}.
+
+\begin{lemma}\label{transfer}
+If $n\ge r+3$, $\nu(\F)\le3$ and $\tau(\F)>3$, there is a shifted family $\mathcal J$ of size at least $|\F|$, with matching number at most three and at least one member disjoint from $\{0,1,2\}$.
+\end{lemma}
+\begin{proof}
+Shift as long as possible while keeping the covering number above three. If the result is shifted, it has the required property. Otherwise there is a shift from $j$ to $i$ that would produce a cover of size at most three. Adjoining $j$ to that cover gives a four-point cover of the current family. It must be irredundant. Relabel this cover as $W=[4]$.
+
+Shift outside $W$ only. For each $w\in W$ there remains a member meeting $W$ just in $w$, as the intersection with $W$ is unchanged in this process. In particular every $\{w\}\cup\{4,\ldots,r+2\}$ is present. We may add all $r$-sets of $[r+3]$ meeting $W$ at least twice. A matching of four members would use exactly one point of $W$ in each member and thus could not use an added member. All $r$-sets of $[r+3]$ are now present. This complete subfamily survives any further left shifts. Once shifting terminates, the member $\{3,\ldots,r+2\}$ gives the conclusion.
+\end{proof}
+
+\begin{lemma}\label{holes}
+If $\nu(\F)\le3$ and $E\in\F$ avoids a triple $C$ on $n\ge4r$ points, at least $G(n,r)$ members of $\D_C$ are missing from $\F$.
+\end{lemma}
+\begin{proof}
+Label $C=\{c_1,c_2,c_3\}$. Draw three ordered disjoint $(r-1)$-sets $A_i$ uniformly from the complement of $E\cup C$. The complement has size $n-r-3\ge3(r-1)$. At least one $A_i\cup\{c_i\}$ must be missing since otherwise they and $E$ form a matching of size four. Each $A_i$ has a uniform marginal among $G(n,r)$ possibilities. The three lists of possible missing members are disjoint, so the expected number missing is at most $|\D_C\mathbin{\backslash}\F|/G(n,r)$.
+\end{proof}
+
+For the shifted $\mathcal J$ in Lemma~\ref{transfer}, write $m=|\D\mathbin{\backslash}\mathcal J|$, $e=|\mathcal J\mathbin{\backslash}\D|$ and $q'=m-e$. By Lemma~\ref{holes} and~\eqref{shift},
+\[
+ 2G(n,r)\le 2m=(m+e)+q'\le201q'\le201q.
+\]
+This proves~\eqref{nontriv} and completes Proposition~\ref{stab}. In particular a maximizer has a three-point cover, and equality of cardinalities forces the whole of $\D_C$. This proves the classification for $n>4r$ through rank six. The partition argument in Section~\ref{early} handles $n=4r$.
+
+\newpage
+\section{Certificates with prescribed membership}\label{conds}
+For the next calculations take a shifted family with $\nu\le3$ and an exterior member, as in Lemma~\ref{transfer}. Such a family contains the first exterior $E_0=\{3,\ldots,r+2\}$ and hence all $r$-sets of $[r+3]$. If it contains a second exterior it also contains $E_1=\{3,\ldots,r+1,r+3\}$, by coordinatewise comparison. We allow any $n\ge4r$ in the rules of Sections~\ref{local}--\ref{finite}. Partitions still begin with three singleton blocks. Write $a(p)$ and $b(p)$ for the earliest and latest sets of profile $p$.
+
+\paragraph{Additional zero coordinates.}
+A branch specifies two lists $P,N$ of exterior sets known to be present and absent respectively. Each listed set is alone in its profile. For an interior profile $p$, set $Z_p=0$ if $b(p)\preceq u$ for some $u\in P$. For an exterior profile set $Z_p=0$ if $v\preceq a(p)$ for some $v\in N$. An exterior coordinate also vanishes if its entry together with an entry of $P$ passes the deadline test with positive multiplicities summing to four, uniformly in the coupling. In each case every set in the profile has the asserted status.
+
+\paragraph{Rows using a present member.}
+In addition to the earlier rows, one may complete a deadline test by appending an entry $u\in P$. Since $u$ is present, the list of the other entries cannot all be present. The same row inequality follows with no coefficient for the appended entry.
+
+\paragraph{A strict integer test.}
+Use $D=10^9$ and $d=1$. Fix an entry $I$ of $P$ and decrease its initial coefficient by $U$. Its coordinate is one. If every free coefficient after the row operations is at least the profile weight, then
+\[
+  Dq-U\ge\sum_p c_p Z_p\ge0 .
+\]
+For a certified deficit $\delta$ we use $U/D=\delta-1+1/100$. Integrality gives $q\ge\delta$. Both verifiers reconstruct the actual prescribed sets from the input, check them against the branch specification and verify the integer inequalities.
+
+\paragraph{How the branches are specified.}
+The next pages give the required hypotheses and the cutoffs. The supplement lists the extra membership queries explicitly in \texttt{segundo.py}. The script \texttt{ramas.py} exhausts all Boolean choices for those queries, even inconsistent ones. It checks that each assignment satisfying the required hypotheses is covered. For the eight strengthened certificates it checks that the same branches are used with the additional exclusion in Section~\ref{close}.
+
+\newpage
+\section{The complete and two-out-of-seven regimes}\label{early}
+At $n=4r$ the average in Section~\ref{shiftsec} shows that each partition has exactly one part outside $\F$ at equality, without any condition on $\tau$. Thus the missing $r$-sets are intersecting, as any disjoint pair extends to a partition. Their size is $\binom{4r-1}{r-1}$. The equality case of Erdős--Ko--Rado~\cite{ekr} applies. Here is a direct proof. A path of single exchanges from a member to a missing set gives $R+i\in\F$ and $R+j\notin\F$, writing $+$ for adjoining one point. If an $(r-1)$-set $S$ avoids $R,i,j$, compare partitions starting with $R+i,S+j$ and $R+j,S+i$, keeping the other two parts fixed. Then $S+i\in\F$ and $S+j\notin\F$. Any two $(r-1)$-sets avoiding $i,j$ have a common disjoint such set, so this conclusion holds for all of them. Every $r$-set avoiding $j$ is disjoint from a missing $S+j$ and belongs to $\F$. This gives $\mathcal K$.
+
+\paragraph{The next size.}
+At $n=4r+1$ put $Z=\{3r-1,\ldots,4r-2\}$. If $Z$ is present, shifting gives every $r$-set of $[4r-1]$. Any set going outside would leave $3r$ points in that support available for three more members. The family must be precisely $\mathcal K$. When $Z$ is absent the first four lines below give strictly smaller bounds.
+
+\paragraph{Two points among seven.}
+Let $W=\{5,6\}\cup\{n-r+2,\ldots,n-1\}$. If $W$ is present, shifting gives every member of $\mathcal A_2$ with the seven points $[7]$. Any other member would leave six points of $[7]$ free. Pair them and complete to three disjoint members avoiding the added set, which is possible since $n\ge4r$. If there is exactly one exterior, Lemma~\ref{holes} gives $q\ge G-1$ and direct substitution gives strict inequality in the five cases below. Otherwise $E_1$ is present. We exclude equality when $W$ is absent by the last five lines.
+
+\begin{center}\small
+\begin{tabular}{@{}rrllrr@{}}
+\toprule
+$r$&$n$&Required&Files, by prefix&Minimum $q$&Upper bound\\
+\midrule
+3&13&$+E_0,-Z$&\texttt{c3}&2&164\\
+4&17&$+E_0,-Z$&\texttt{c4}&15&1,364\\
+5&21&$+E_0,-Z$&\texttt{c5}&154&11,627\\
+6&25&$+E_0,-Z$&\texttt{inA,outB,inC,outC}&1,541&100,946\\
+\midrule
+3&14&$+E_1,-W$&\texttt{a3}&18&181\\
+3&15&$+E_1,-W$&\texttt{b3}&33&202\\
+4&18&$+E_1,-W$&\texttt{a4}&121&1,574\\
+4&19&$+E_1,-W$&\texttt{b4}&216&1,840\\
+5&22&$+E_1,-W$&\texttt{a5}&931&13,775\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the four branches for $n=25$ query $A=\{3,4,13,14,19,20\}$, then $B'=\{5,6,9,10,17,18\}$ if $A$ is absent, then $C'=\{7,8,13,14,17,18\}$ if $B'$ is present. A branch may omit a redundant hypothesis. Here and below a plus sign means present and a minus sign means absent.
+
+\newpage
+\section{The Hilton--Milner regime}\label{bases}
+Write $n_r=16,20,23,26$ in ranks $3,4,5,6$, respectively. We first prove the assertions for shifted families at $n_r$. If the only exterior is $E_0$, the deficit is at least $G-1$ by Lemma~\ref{holes}. We record what equality means, for every $r\ge3$ and $n\ge4r+1$.
+
+\begin{lemma}\label{oneout}
+If $\nu(\F)\le3$, the only exterior is $E$ and $q=G-1$, the family is $\mathcal H$.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{holes} the expected number of missing members is at most one, so exactly one is missing on every draw. All $G$ holes are in the three lists used there. For a fixed centre compare two $(r-1)$-sets that differ by one point. Their union has size $r$ and the remaining $n-2r-3$ points outside this union, the centres and $E$ suffice to choose the same two disjoint sets of size $r-1$ for the other positions, since $n\ge4r+1$. The two indicators of absence must agree. Single-point changes connect all choices in the list. One entire list is absent and the other two are present.
+\end{proof}
+
+If there are at least two exterior members, $E_1$ is present. The next bounds are strict compared with $|\mathcal H|$.
+\begin{center}\small
+\begin{tabular}{@{}rrllrr@{}}
+\toprule
+$r$&$n$&Required&Files&Minimum $q$&Upper bound\\
+\midrule
+3&16&$+E_1,-J$&\texttt{sinW}&45&229\\
+3&16&$+Y$&\texttt{conY}&45&229\\
+4&20&$+E_1$&\texttt{d4}&286&2,179\\
+5&23&$+E_1$&\texttt{d5}&1,365&16,780\\
+6&26&$+E_1$&\texttt{ia,ib,ob}&6,188&123,095\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=3$ we used $J=\{3,4,15\}$ and $Y=\{3,5,6\}$. For $r=6$ query $\{5,6,10,11,16,17\}$ and, if absent, $\{3,4,8,14,15,24\}$.
+
+\paragraph{The exceptional triples.}
+If $J$ is present and $Y$ absent, the exterior members are exactly the eleven triples $\{3,4,j\}$ with $5\le j<16$. Choose three disjoint pairs from $\{5,\ldots,15\}$ and adjoin one distinct centre to each. There is a spare $j$ for the fourth triple. Hence at least one of the three is absent. Uniform sampling gives at least $\binom{11}2=55$ holes, so $q\ge55-11=44$. The comparison in Lemma~\ref{oneout} shows that equality removes precisely one entire list of pairs. What remains is $\mathcal H'$.
+
+\newpage
+\section{Propagating the exact deficit}
+We prove for all $n\ge n_r$ that a shifted family with an exterior has deficit at least $G(n,r)-1$. In ranks at least four the bound increases by one if there are at least two exterior members. These assertions hold at $n_r$ by Section~\ref{bases}. We induct on rank and then ground-set size.
+
+In rank two the auxiliary statement needed is $q\ge n-6$ for $n\ge16$ in the presence of an exterior. The bound $|\F|\le2n$ from Section~\ref{shiftsec} gives it. Alternatively, \texttt{l2} gives $q\ge10$ at $16$ and the same induction below applies. A shifted family of singletons without a four-matching has no exterior.
+
+Fix $n>n_r$ and split at the last point. The deletion still contains $E_0$ and also retains $E_1$ if present. It remains to show that the deficit of the link is at least
+\[
+  G(n,r)-G(n-1,r)=\binom{n-r-4}{r-2}.
+\]
+If the link has an exterior, use the result for the lower rank at $n-1\ge n_{r-1}$. For $r\ge4$ this gives
+\[
+ \binom{n-r-3}{r-2}-1\ge\binom{n-r-4}{r-2}.
+\]
+For $r=3$ the auxiliary rank-two statement gives $n-7$ as required.
+
+If the link has no exterior, its deficit counts the missing interior sets using the last point. By the proof of Lemma~\ref{holes} applied to $E_0$, at least $G(n,r)$ interior sets meeting the centres in one point and avoiding $E_0$ are missing. Within each of the three lists the missing $(r-1)$-subsets are closed under upward moves. The last point occurs in at least their average number over the $n-r-3$ available points. Indeed replacing an earlier point by the last one injects the missing sets using just the earlier of these points into those using just the last. The link thus contributes at least
+\[
+ \frac{r-1}{n-r-3}\binom{n-r-3}{r-1}=\binom{n-r-4}{r-2}.
+\]
+This completes the induction. In rank three, equality with two or more exteriors forces equality of the deletion with two or more exteriors. By induction the deletion is $\mathcal H'$. Any member through the last point outside this same model would, by replacing that point with an unused earlier point outside the five special points, give a forbidden member of the deletion. Thus the family is contained in the model and equal by size.
+
+The rank-six Lean proof uses \texttt{u2} through \texttt{u5} to avoid dependence on smaller restricted maxima. At $n=26$ in ranks $2$ through $5$ with $E_0$ present these give $q\ge\binom{17}{r-1}$. The same induction with fixed offset $9$ gives $q\ge\binom{n-9}{r-1}$ in those ranks. This supplies the link bound for rank six.
+\newpage
+\section{Reversing shifts}\label{reverse}
+In proving the upper bounds we applied Lemma~\ref{transfer}. The final shifted family still has covering number greater than three, as it contains every $r$-set of $[r+3]$. If the starting family was optimal the enlargement step in that lemma cannot have added any set. It remains to undo shifts and relabellings.
+
+\paragraph{The inverse graph.}
+Suppose shifting $y$ to $x$ gives a family $\mathcal M$. A variable is an $(r-1)$-set $R$ avoiding both labels such that $R+x\in\mathcal M$ and $R+y\notin\mathcal M$, where $+$ denotes adjoining a point. Only these variables can have changed orientation. Join disjoint variables $R,S$ when there exist two disjoint members of $\mathcal M$ avoiding $R\cup S\cup\{x,y\}$. Those members were unchanged. Opposite orientations on $R,S$ therefore give a forbidden four-matching. If this graph is connected, the preimage is $\mathcal M$ or its transposition by $x,y$. With no variables the preimage is fixed.
+
+\paragraph{Complete families with deletions.}
+For use also in Theorem~\ref{best}, assume $\mathcal M$ is supported on $4r-1$ points with at most $\ell$ members missing from the complete family, where
+\begin{equation}\label{loss}
+ \ell<\min\left\{\binom{2r}{r-1},\tfrac12\binom{2r}r\right\}.
+\end{equation}
+Only $x$ in the support and $y$ outside could introduce a new point into the support on reversal. In this case the variables are all but at most $\ell$ of the $(r-1)$-sets on the other $4r-2$ points. Two variables leave at least $2r$ points there, so they have a common disjoint variable by~\eqref{loss}. Any disjoint pair leaves $2r$ points which admit $\tfrac12\binom{2r}r$ partitions into two $r$-sets. At most $\ell$ partitions are blocked. Thus every disjoint pair is an edge, and the graph is connected. Reversal preserves containment in some support of size $4r-1$.
+
+\paragraph{The family $\mathcal A_2$.}
+Here $x$ must be a special point and $y$ an ordinary point if there is any variable. Each variable uses exactly one of the other six special points. Two disjoint variables leave four such points for the two witnesses, which can be completed since $n\ge4r$. Any two variables have a common disjoint variable. Choose a fresh special point and $r-2$ fresh ordinary points avoiding $y$. This proves connectivity.
+
+\newpage
+\section{Reversing the remaining models}\label{hmrev}
+A single argument covers $\mathcal H$ and $\mathcal H'$. Keep $L,c,E$ as in the definition of $\mathcal H$, allowing also $|E|=2$ when $r=3$. An $r$-set $A$ belongs to the model exactly when
+\[
+ A\cap L\ne\varnothing\quad\text{or}\quad
+ (c\in A\ \text{and}\ A\cap E\ne\varnothing)\quad\text{or}\quad E\subseteq A.
+\]
+For $|E|=2$ the last two alternatives say that $A$ uses two of the three points in $E\cup\{c\}$, giving $\mathcal H'$. Call the points outside $L\cup\{c\}\cup E$ ordinary.
+
+If $R$ is a variable, $R+y$ fails all three tests. In particular $y\notin L$, $R$ avoids $L$, and some point of $E$ is outside $R+y$. Also $x$ belongs to $L\cup\{c\}\cup E$ since adding an ordinary point cannot change a failed test to a success. Throughout this regime $n\ge4r+2$, so there are at least $3r-1$ ordinary points. Even after excluding $y$ and two variables, at least $r$ ordinary points remain.
+
+\paragraph{A full centre moves.}
+If $x\in L$, any two variables admit a common disjoint variable $S$ made of ordinary points avoiding $y$. For each of the two variables $R$ we need two disjoint witnesses outside $R\cup S\cup\{x,y\}$. Reserve the other point of $L$ for the first witness. If $c\in R+y$, the failure of the second test leaves all of $E$ available for the other. Otherwise use $c$ together with a spare point of $E$. The prescribed parts can be completed disjointly since at least $n-2r\ge2r$ points are available.
+
+\paragraph{All other moves.}
+When $x\notin L$, any disjoint pair of variables is adjacent. Use one full centre for each witness and complete as above. For each variable $R$ choose a small set $X_R$ of special points avoiding $R,x,y$, with $|X_R|\le r-1$, such that $X_R+x$ passes a test and $X_R+y$ fails all three. Adding ordinary points to $X_R$ up to size $r-1$ gives a variable.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item If $x=c$, take a spare $e\in E$ outside $R+y$ and put $X_R=\{e\}$. Indeed $R$ meets $E$ because $R+c$ is in the model. That point of $E$ is absent from $\{e,y\}$.
+\item If $x\in E$, then either $E\mathbin{\backslash}\{x\}\subseteq R$ or $c\in R$ and $R$ avoids $E$. The failure for $R+y$ implies that $y$ is ordinary. Take $X_R=\{c\}$ in the first case and $X_R=E\mathbin{\backslash}\{x\}$ in the second.
+\end{itemize}
+
+For any two variables the selected sets are equal or disjoint. In the first case complete the shared set to a common disjoint neighbour. In the second, complete the first set avoiding the first variable. This neighbour misses the second selected set. Complete that second set avoiding both this neighbour and the second variable. Thus every pair is joined by a path of length at most three. This proves Theorem~\ref{second}.
+\newpage
+\section{Families very near the complete example}\label{close}
+At $n=4r+1$ put $\delta_r=B(n,r)-\binom{4r-1}r$. The following thresholds suffice for the sharp distance bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$&$\delta_r$&$d_r$&$d_r-\delta_r-1$&$\binom{2r}{r-1}$&$\frac12\binom{2r}r$\\
+\midrule
+3&1&2&0&15&10\\
+4&14&17&2&56&35\\
+5&153&172&18&210&126\\
+6&1,540&1,688&147&792&462\\
+\bottomrule
+\end{tabular}
+\end{center}
+We claim that $\nu(\F)\le3$, $\tau(\F)>3$ and $q<d_r$ imply containment in a complete family on $4r-1$ points. In rank three this is immediate from the classification. In the other ranks first apply Lemma~\ref{transfer}. In a shifted family let
+\[
+ Z_*=\{r+1+3j:0\le j<r\}.
+\]
+If $Z_*$ is present, any member extending outside $[4r-1]$ passes the deadline test with three copies of $Z_*$. Indeed such a member uses at most $r-1$ places through prefix $4r-1$, and the $j$th point of $Z_*$ counted from one is at $r-2+3j$. Hence the family is supported inside $[4r-1]$.
+
+If $Z_*$ is absent, $Z$ is absent too. The files with suffix \texttt{Plus} in the first four lines of Section~\ref{early}, for ranks four through six, give $q\ge d_r$. They use one extra zero rule. An exterior profile vanishes if $Z_*\preceq a(p)$. This also explains why $Z_*$ need not form a singleton profile. In reversing the reduction we may remove added sets. At all steps the family still has size at least that of the initial family, so at most $d_r-\delta_r-1$ sets are missing from the current complete family. By~\eqref{loss} reversal preserves the asserted containment.
+\begin{corollary}\label{layers}
+For $n=4r+1$, let $0\le j\le d_r-\delta_r-1$. The number of labelled families with $\nu(\F)\le3$, $\tau(\F)>3$ and $|\F|=\binom{4r-1}r-j$ is
+\[
+ \binom{4r+1}{4r-1}\binom{\binom{4r-1}r}{j}.
+\]
+\end{corollary}
+\begin{proof}
+Containment was proved above. Any $j$ deletions are allowed since every triple misses at least $\binom{4r-4}r>j$ members before deletion. Each point of the support lies in $\binom{4r-2}{r-1}>j$ members, so the support is unique.
+\end{proof}
+In rank six the range is $0\le j\le147$. There are $300$ labelled maximizers and $30{,}284{,}100$ families one member below the maximum.
+
+\newpage
+\section{Sharp distance and its equality cases}
+Write $B=B(n,r)$. If $\tau(\F)\le3$, extend a cover to a triple $C$. Then $\F\subseteq\D_C$ and the distance is $q$. For $q>0$ this is strictly less than $K_rq$. If $q=0$, Theorem~\ref{main} gives equality. Now suppose $\tau(\F)>3$.
+
+\paragraph{Above the first size.}
+For $n\ge4r+2$ we claim $B\le22q$. In the five cases of $\mathcal A_2$ in Section~\ref{early} the minimum deficits are $17,32,120,215,930$ in row order. Substitution suffices. For $n\ge n_r$ Theorem~\ref{second} gives $q\ge G(n,r)-1$. We use
+\[
+  B(n,r)+22\le22\binom{n-r-3}{r-1}.
+\]
+For a short verification, fix $m=r+3$ and put
+\[
+ D_j(n)=22\binom{n-m}{j-1}-B(n,j),\qquad 1\le j\le r.
+\]
+We have $D_1=19$ and $D_j(n+1)=D_j(n)+D_{j-1}(n)$ for $j>1$. At $n=n_r$ the initial rows for increasing $r$ are
+\[
+\begin{array}{rrrrrr}
+19&178&716\\
+19&232&1256&3827\\
+19&267&1679&6000&11885\\
+19&302&2163&8865&20229&6853
+\end{array}
+\]
+so the assertion follows by induction. Now any triple gives distance at most $|\F|+B\le 44q<K_rq$.
+
+\paragraph{The critical size.}
+Let $n=4r+1$ and let $d_r$ be as in Section~\ref{close}. A uniformly random triple misses each member with probability $a=\binom{n-r}3/\binom n3$. Hence some triple gives distance at most $q+2a(B-q)$. If $q\ge d_r$, divide by $q$ and substitute $d_r$ for $q$ to get the upper bounds
+\[
+ \frac{9983}{143},\qquad \frac{98828}{1445},\qquad
+ \frac{2487}{43},\qquad \frac{99615431}{1941200}.
+\]
+Each is strictly below $K_r$. All these comparisons use integer arithmetic.
+
+If $q<d_r$, take a triple inside the support from Section~\ref{close}. Then
+\[
+  |\F\triangle\D_C|\le q+2\binom{4r-4}r\le K_r q
+\]
+since $q\ge\delta_r$. The last inequality is strict unless $q=\delta_r$, when the support is complete. Conversely, for that complete family every triple misses at least $\binom{4r-4}r$ members and every internal triple attains this bound. This proves Theorem~\ref{best}, including its equality statement.
+\newpage
+\section{How many maximizers are there?}\label{numsec}
+We count families on the labelled set $[n]$. The answer changes abruptly when the maximizing construction changes. For example, in the restricted problem on six-sets the number goes from $300$ to $787{,}386{,}600$ when one adds a twenty-sixth point.
+
+\begin{corollary}\label{number}
+For $3\le r\le6$ the ordinary problem has $1$, $n$ and $\binom n3$ maximizers in the three successive ranges of Theorem~\ref{main}. For $n\ge4r$ the numbers of restricted maximizers in the corresponding columns of Theorem~\ref{second} are
+\[
+  \binom n{4r-1},\qquad \binom n7,\qquad
+  \binom n2\left((n-2)\binom{n-3}r+\one_{\{r=3\}}\binom{n-2}3\right).
+\]
+\end{corollary}
+
+\begin{proof}
+A complete family determines its support. In the ordinary problem the entire layer gives a single choice below $4r$, even when empty. At $4r$ the classification in the partition argument gives all choices of the omitted point. In $\D_C$ we recover $C$ as the set of points whose full stars are present. For every other point one can complete it to an $r$-set avoiding $C$.
+
+For a family of either Hilton--Milner type the membership rule in Section~\ref{hmrev} involves only $L,c,E$. Call $A$, $|A|\le r$, forcing if every $r$-set containing $A$ belongs to the family. To test this it suffices to add points outside $L\cup\{c\}\cup E$. There are at least $r$ such points. More precisely, we may complete $A$ without adding any further named point, and the rule is increasing. Thus $A$ is forcing exactly if
+\[
+ A\cap L\ne\varnothing,\quad\text{or}\quad
+ c\in A\ \text{and}\ A\cap E\ne\varnothing,\quad\text{or}\quad E\subseteq A .
+\]
+The forcing singletons recover $L$. Among points outside $L$, the forcing pairs form a star with centre $c$ and $r$ leaves $E$ in the ordinary Hilton--Milner type. In the other type, available only at rank three, they form a triangle on $\{c\}\cup E$. The triangle determines the family, and any of its vertices could have been named $c$. This explains the unordered choice of three points, with no factor of three.
+
+In the two-out-of-seven family the forcing pairs are exactly the pairs from the distinguished seven-set. Any other pair can be completed using points outside this set. This recovers the seven-set and gives the remaining count.
+\end{proof}
+
+\paragraph{The question for five-sets.}
+Jung asks for the equality cases at $22$ points and above in the final paragraph of Section~7 of~\cite{jung}. At $22$ there are $170{,}544$ maximizers, all of the two-out-of-seven type. At $23$ there are $82{,}372{,}752$, all of Hilton--Milner type. The latter description persists for every $n\ge23$. The Lean statement \texttt{Four.five\_question} uses the extremal number directly and makes no assumption of shiftedness.
+
+\newpage
+\section{Counting every family near the maximum}\label{allcounts}
+We now drop the restriction on covers and count all families of a given size. Let $N(n,r,m)$ be the number of labelled $r$-graphs on $[n]$ of size $m$ with matching number at most three. Write $R(n,r)$ for the maximum under the additional condition $\tau>3$ and $P(n,r)$ for the number attaining that maximum. Set $\binom ab=0$ for $b>a$.
+
+\begin{theorem}\label{totalcount}
+For $3\le r\le6$ and $n\ge4r$, or $r=7$ and $n\ge31$, for every $m\ge R(n,r)$ we have
+\[
+ N(n,r,m)=\binom n3\binom{B(n,r)}m+\one_{\{m=R(n,r)\}} P(n,r).
+\]
+For $3\le r\le6$ and $n=4r+1$, put $M=\binom{4r-1}r$. The following identity holds down to $m=B(n,r)-d_r+1$, where $d_r$ is from Section~\ref{close}.
+\[
+ N(n,r,m)=\binom n3\binom{B(n,r)}m+\binom n{4r-1}\binom M m .
+\]
+\end{theorem}
+
+\begin{proof}
+For distinct triples $C,C'$ choose $x\in C\mathbin{\backslash} C'$. Every $r$-set containing $x$ and avoiding $C'$ belongs to $\D_C\mathbin{\backslash}\D_{C'}$. There are $\binom{n-4}{r-1}$ such sets. It follows that if
+\[
+ m>B(n,r)-\binom{n-4}{r-1}
+\]
+a family of size $m$ with a three-point cover has a unique such triple. Counting the choices of the triple and then of $m$ members gives exactly the first term.
+
+The example $\mathcal H$ gives $R(n,r)\ge B(n,r)-G(n,r)+1$, so the strict inequality holds at and above $R$. The remaining families contribute only at $m=R$, where we have counted them in Corollary~\ref{number} and, for rank seven, in Section~\ref{sevenend}. At $4r+1$ points the displayed strict inequality still holds at $B(n,r)-d_r+1$ by direct substitution for $3\le r\le6$. For $m\le M$, Corollary~\ref{layers} supplies the second term. For $m>M$ it vanishes.
+\end{proof}
+
+\paragraph{Example.}
+For six-sets on $25$ points we obtain, over the whole interval $100{,}800\le m\le102{,}487$,
+\[
+ N(25,6,m)=2300\binom{102{,}487}m+300\binom{100{,}947}m .
+\]
+The second term first appears at $100{,}947$ when $m$ decreases. The formula resolves individual sizes exactly. For asymptotic enumeration over all sizes at large $n$, see~\cite{counting}.
+\newpage
+\section{Real weights on the ordered ground set}\label{lp}
+Give each $r$-set $a$ a number $x_a\in[0,1]$. Require, for each list passing Lemma~\ref{dead},
+\[
+  \sum_{a\in\{a_1,a_2,a_3,a_4\}}(1-x_a)\ \ge\ 1 .
+\]
+The sum counts each distinct set once. The constraints include lists with repetitions. Indicators of shifted families with $\nu\le3$ satisfy them. Every feasible indicator has $\nu\le3$, since a disjoint list passes. An arbitrary relabelling can destroy feasibility.
+
+\begin{theorem}\label{real}
+For $3\le r\le6$ and every $n$, the maximum of $\sum_a x_a$ is the value in Theorem~\ref{main}. The maximizer is unique. Its support is the whole layer for $n<4r$, the sets avoiding $n-1$ for $n=4r$, and $\D$ for $n>4r$. All its nonzero entries are one. In the last range
+\[
+  \sum_a |x_a-\one_{\D}(a)|\le 200\bigl(B(n,r)-\textstyle\sum_a x_a\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For $n<4r$ no list passes. The argument for $n=4r$ works for every positive rank. Each partition into four $r$-sets has weight at most three. Averaging proves the bound, attained by avoiding the last point $p=n-1$ by the test at $t=n-1$. At equality every partition has weight three.
+
+Put $W=[3r-1]$. For any $r$-set $Z$ disjoint from $W$ containing $p$, four copies pass. Indeed for $t\le n-2$ the prefix count of $Z$ is at most $\max(0,t-3r+1)$, and for $t=n-1$ it is $r-1$. Thus $x_Z=0$. Every $r$-set avoiding $p$ with at most one element outside $W$ has weight one. Choose such a disjoint $Z$ and complete both to a partition.
+
+Take any $A$ avoiding $p$. Replace $i\in A\mathbin{\backslash} W$ by $j\in W\mathbin{\backslash} A$. Choose $r-1$ points $T$ in $W\mathbin{\backslash}(A\cup\{j\})$. Both $T\cup\{j\}$ and $T\cup\{i\}$ have weight one. Complete $A,T\cup\{j\}$ to a partition, then exchange $i,j$. The partition sums show that the weight of $A$ is unchanged. Iteration gives weight one. A partition now forces weight zero on each set through $p$.
+
+For $n>4r$ replace $x_a$ by $y_a=\max_{b\succeq a}x_b$. Replacing each list entry by a chosen maximizer preserves the prefix tests. The deficit sum for $y$ on the original list dominates that for $x$ on the image list, since a repeated image has nonnegative deficit. Thus $y$ is feasible. It is also monotone. Write $e=\sum_{a\notin\D} y_a$. The desired inequality is equivalent to
+$199\sum_a y_a+2e\le199B$, which passes down to $x$ coordinatewise.
+
+The certificates of Section~\ref{finite} give this inequality at $n=4r+1$. Deletion and link preserve feasibility as in Section~\ref{shiftsec}. In the link add the last point to each entry of a passing list. Only the full prefix needs checking, and $4r\le n$. For the auxiliary rank two at $n=13$ only the six exterior pairs in $\{3,4,5,6\}$ can have positive weight, by the fourfold test. For each such pair $E$ the other eight points outside $E\cup[3]$ can be assigned cyclically to the three centres in eight ways, using three consecutive points each time. Each list of four disjoint pairs so obtained contributes at least $y_E$ in missing interior weight. The $24$ interior pairs are distinct. Hence $8e\le6\sum_{a\in\D}(1-y_a)$, which suffices. Rank one follows from the fourfold test. Finally $\one_{\D}$ passes by the test at $t=3$, and equality in the size bound forces zero distance.
+\end{proof}
+
+\newpage
+\section{Sharp bounds at the partition size}\label{lppart}
+At $n=4r$ we can discard all the list constraints except partitions and lists of four identical entries. The resulting program is particularly simple. Call an $r$-set $Z$ \emph{forced} if $4|Z\cap[t]|\le t$ for every $t$. Write $p=n-1$. Each forced set contains $p$, by the test at $t=n-1$. We require only
+\[
+  0\le x_A\le1,\qquad x_Z=0\text{ for forced }Z,\qquad
+  \sum_{A\in P}x_A\le3\text{ for each partition }P\text{ into four }r\text{-sets}.
+\]
+Write $w_A=\one_{\{p\notin A\}}$ and $q=\binom{n-1}r-\sum_A x_A$. As before $q\ge0$.
+
+\begin{theorem}\label{weightdistance}
+For every $r\ge1$ the inequality
+\[
+  \sum_A |x_A-w_A|\ \le\ Kq
+\]
+holds with $K=8(3r+1)(17r+1)-1$. Any such $K$ satisfies $K\ge 2r-1$. For $1\le r\le7$ the sharp constants, in order, are
+\[
+  1,\qquad 3,\qquad \frac{187}{37},\qquad 7,\qquad 9,\qquad 11,\qquad 13.
+\]
+\end{theorem}
+
+Consequently Theorem~\ref{real} admits the factor $200$ for every $n$ and $3\le r\le6$, measuring distance to the indicated optimizer and loss from its value. Below $4r$ the distance is the loss. At $4r$ the upper bounds just stated apply. Sharpness here concerns the displayed partition program. Additional constraints from lists with two or three distinct sets may exclude a witness.
+
+\paragraph{Counting forced sets.}
+Let $b(m,k)$ count the $k$-sets of $[m]$ passing the fourfold test. Then $b(m,0)=1$, $b(m,k)=0$ for $m<4k$, and otherwise splitting on the last point gives
+$b(m,k)=b(m-1,k)+b(m-1,k-1)$ for $k>0$. Hence for $m\ge4k$,
+\[
+ b(m,k)=\binom mk-3\binom m{k-1}
+       =\frac{m-4k+1}{m-k+1}\binom mk .
+\]
+Indeed the difference has the same recursion and vanishes at $m=4k-1$ for $k>0$. Use zero for binomial coefficients with negative lower index. In any $m$-point subset of $[n]$ there are at least $b(m,k)$ passing sets, by transporting them in increasing order.
+
+\paragraph{A general lower bound.}
+Write $Y=\sum_{p\notin A}(1-x_A)$ and $e=\sum_{p\in Z}x_Z$. The distance is $Y+e$ and the deficit is $q=Y-e$. Start with all $r$-sets omitting $p-1$ and delete every forced set. The indicator passes the partition constraints since one part contains $p-1$. We have $Y=\binom{n-2}{r-1}$, and the number deleted is $b(n-2,r-1)=Y/r$, by removing $p$ from each deleted set. Thus $q=Y/r>0$ and the ratio is $2r-1$. In rank one the only set through $p$ is forced, so the ratio is at most one.
+
+\newpage
+\section{Certificates for the sharp factors}\label{sharpblocks}
+The partition constraints have substantial symmetry. Keep $p$ separate and divide $[n-1]$ into consecutive blocks of widths $u=(3,4,\ldots,4)$. A profile lists the numbers of selected points in these $r$ blocks. A set avoiding $p$ has profile $a$ of sum $r$. A set through $p$ has profile $d$ of sum $r-1$. Its forced status depends only on $d$. Indeed it suffices to check prefixes of lengths $3,7,\ldots,4r-1$ and the full set, since a failure at $t$ persists to the end of the range having the same $\lfloor t/4\rfloor$.
+
+Each profile $a$ has multiplicity $m_a=\prod_j\binom{u_j}{a_j}$. Write $y_a$ for the mean loss $1-x_A$ in the first class and $z_d$ for the mean weight in the second. For $a+b+c+d=u$ componentwise,
+\[
+ z_d\le y_a+y_b+y_c .
+\]
+To see this, split every block into four pieces of these sizes, permute each block uniformly and independently, and place $p$ in the fourth part. Each part is uniform in its own class. Taking expectations gives the inequality even if some profiles coincide.
+
+For target $Qe\le PY$ the certificate assigns nonnegative integer multipliers to rows, scaled by a common $D$. Summing the multipliers at each right-hand profile, with repetitions, must give at most $DPm_a$. Each nonforced left-hand profile must receive at least $DQm_d$. These conditions imply the target because all variables are nonnegative and forced profiles have weight zero. This yields $K=(Q+P)/(Q-P)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & Profiles without $p$ & With $p$ & Rows & $P$ & $Q$ & $K$ \\
+\midrule
+2 & 3 & 2 & 1 & 1 & 2 & 3\\
+3 & 10 & 6 & 9 & 75 & 112 & $187/37$\\
+4 & 34 & 20 & 37 & 3 & 4 & 7\\
+5 & 117 & 69 & 151 & 4 & 5 & 9\\
+6 & 411 & 241 & 558 & 5 & 6 & 11\\
+7 & 1,464 & 854 & 1,994 & 6 & 7 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six files \texttt{stability2.txt} through \texttt{stability7.txt} list the multipliers and four profiles. The header records $r,P,Q,D$ and the row count. The check is reproduced by \texttt{partition.py}. The Lean proof derives the averaging rule and checks the integer inequalities independently.
+
+\paragraph{Why rank three differs.}
+On $12$ points assign scores $0,1,2$ to the three consecutive blocks and score $2$ to $p$. Let $s(A)$ be the sum of the three scores. Give forced triples weight zero and other triples weight $\min(6,8-s(A))/6$. Each partition has weight at most $(32-14)/6=3$. The profile sums give $6Y=224$ and $6e=150$, hence $(Y+e)/(Y-e)=187/37$. This verifies attainment. For the other ranks the preceding example suffices.
+\newpage
+\section{Stability for arbitrary rank}\label{anyrank}
+We finish the proof of Theorem~\ref{weightdistance} with an estimate that uses no certificate. All averages in this section are finite. Relabel a fixed template by a uniform permutation $\sigma$ of $[n]$. Put $N=\binom nr$ and
+\[
+  \delta=\frac{4q}{N},\qquad S(P)=3-\sum_{A\in P}x_A .
+\]
+For every template partition $P$, $S(\sigma P)\ge0$ and $\E S(\sigma P)=\delta$. This follows by uniformity of each part and $\binom{n-1}r=3N/4$.
+
+\paragraph{Comparing two exchanges.}
+Fix distinct $i,j$ and an $(r-1)$-set $R$ avoiding both. Write $Ri=R\cup\{i\}$ and
+\[
+  D_R(\sigma)=x_{\sigma(Ri)}-x_{\sigma(Rj)},\qquad
+  H_R(\sigma)=\one_{\{p\notin\{\sigma i,\sigma j\}\}}\,|D_R(\sigma)|.
+\]
+If $T$ is another such set disjoint from $R$, complete $Ri,Tj$ to a partition and exchange $i,j$. The difference of the two slacks after relabelling is $D_R-D_T$ up to sign. Thus $\E|D_R-D_T|\le2\delta$. For arbitrary $R,T$, a third $(r-1)$-set can be chosen disjoint from their union and avoiding $i,j$. Comparing through it gives
+\[
+  \E|D_R-D_T|\le4\delta .
+\]
+
+\paragraph{Using the forced sets.}
+For each $r$-set $Z$ let $I_Z(\sigma)$ indicate that $\sigma Z$ is forced. Whenever $A$ is disjoint from $Z$, complete them to a partition. If $I_Z=1$, the slack is exactly the sum of the three losses off $\sigma Z$. In particular
+\[
+ \E[I_Z(1-x_{\sigma A})]\le\delta .
+\]
+Now take $Z$ avoiding both $i$ and $j$. Choose $T$ disjoint from $Z\cup\{i,j\}$. Both $Ti$ and $Tj$ are disjoint from $Z$. Their losses bound $|D_T|$, so
+\[
+  \E[I_Z H_R]\le \E|D_R-D_T|+\E[I_Z|D_T|]\le6\delta .
+\]
+When $H_R>0$, there are at least $b(n-3,r-1)$ choices of $Z$ with $I_Z=1$. Indeed the available points include $p$ after relabelling. Select a passing $(r-1)$-set from the other $n-3$ points and adjoin $p$. Summing over the $\binom{n-2}r$ choices of $Z$ gives
+\[
+ \E H_R\le 6\delta\frac{\binom{n-2}r}{b(n-3,r-1)}\le 36r\delta .
+\]
+Here the ratio is $(4r-2)(3r-1)/(2r)$ by the ballot formula.
+
+\newpage
+\section{Conditioning on a forced part}\label{chargedpart}
+The last estimate grows with $r$. We need an estimate independent of $r$ when the exchange removes an element of $Z$.
+
+Take any template $Z$ with $i\in Z$ and $j\notin Z$. There are $M=\binom{n-2}{r-1}$ such templates. For each other $Z'$ in this class choose a permutation $\rho$ fixing $i,j$ and carrying $Z$ to $Z'$. Since $\sigma\rho$ is uniform,
+\[
+ \E[I_Z H_R]=\E[I_{Z'}H_{\rho R}]
+   \le4\delta+\E[I_{Z'}H_R].
+\]
+The estimate uses the comparison of exchanges and the fact that their indicators in $H$ agree. Average over $Z'$ and enlarge the sum of the nonnegative terms to all $r$-sets. Exactly $b(n,r)$ templates are forced under each permutation. Consequently
+\[
+ \E[I_Z H_R]\le 4\delta+\frac{b(n,r)}{M}\E H_R\le68\delta .
+\]
+Indeed $36r\,b(n,r)\le64M$, using $b(n,r)=N/(3r+1)$ and $M/N=3r/(4(4r-1))$.
+
+\paragraph{Removing the intersection.}
+Put $L_A(\sigma)=\one_{\{p\notin\sigma A\}}(1-x_{\sigma A})$. Fix $A,Z$ and write $d=|A\cap Z|$. We claim
+\[
+  \E[I_Z L_A]\le(68d+1)\delta .
+\]
+For $d=0$ this follows from completing the two sets to a partition. Otherwise choose $i\in A\cap Z$, $j\notin A\cup Z$, and set $R=A\mathbin{\backslash}\{i\}$. On $I_Z=1$ the image of $Z$ contains $p$. If $p\in\sigma A$ the left-hand loss vanishes. Otherwise $\sigma j\ne p$ and $\sigma i\ne p$, so $L_A\le L_{Rj}+H_R$. Thus replacing $A$ by $Rj$ costs at most $68\delta$ in the stated average. The intersection decreases by one.
+
+\paragraph{Summation.}
+For fixed $A$, the average of $d$ over all $Z$ is $r^2/n=r/4$. Sum the claim over $Z$ and use $\E L_A=Y/N$ to obtain
+\[
+  \frac{b(n,r)}{N}\frac{Y}{N}\le (17r+1)\delta,\qquad
+  Y\le4(3r+1)(17r+1)q .
+\]
+Finally $Y+e=2Y-q$. This proves the asserted quadratic bound and completes Theorem~\ref{weightdistance}. In particular the optimizer is unique at $n=4r$ in every positive rank under just the partition and fourfold tests. The proof never assumes monotonicity of $x$.
+\hfill$\square$
+
+\paragraph{Question.}
+Is $2r-1$ the sharp constant for the partition program in every rank $r\ge4$? In rank three even the natural example omitting the penultimate point falls short of the optimum.
+
+\newpage
+\section{Seven-sets and the 29-point calculation}\label{seven}
+We prove the rank-seven part of Theorem~\ref{main}. At $28$ points the partition argument and its equality statement in Section~\ref{early} apply. At $29$ points the larger example is $\D$, of size
+\[
+  \binom{29}7-\binom{26}7=1{,}560{,}780-657{,}800=902{,}980.
+\]
+\href{https://czupor.me/research/erdos-matching-29-point-case/}{Ábel Czupor} also announced the value $902{,}980$ for $29$ points in a note describing a different computation. The page we consulted did not provide the certificate or verification code. Our proof is independent of that computation.
+
+For the upper bound we prove a slightly stronger statement. A shifted family that contains even one set avoiding the first three points falls strictly below this value. This strict inequality will also determine every family attaining the maximum.
+
+\begin{lemma}\label{split29}
+Every shifted family of seven-sets on $29$ points with $\nu\le3$ and an exterior member has at most $902{,}979$ members.
+\end{lemma}
+\begin{proof}
+Use the block system of Section~\ref{blocksec}, now with eleven pairs. It gives $133{,}167$ profiles. Split on the exterior set
+\[
+ P=\{5,6,13,14,19,20,25\}.
+\]
+It consists of three whole pairs and a singleton. Its profile, number $24{,}661$, has weight one. Apply the zero and row rules of Section~\ref{conds} with just $P$ prescribed and with $D=10^8$. Both certificates leave $c_p\ge w_p$ for each free profile.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Branch & Individual zeros & Rows & Bit assignments over rows\\
+\midrule
+$P\in\F$     &354,541&168,704&345,505,792\\
+$P\notin\F$ &191,972&220,039&450,639,872\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $P\in\F$, deduct $205{,}101{,}000{,}000$ from the initial coefficient at $P$. The resulting inequality gives $q\ge2051.01$, hence $q\ge2052$. In particular $|\F|\le900{,}928$.
+
+For $P\notin\F$, make no deduction. The coefficient test gives $Dq\ge\sum_p w_p Z_p$. The first exterior member $E_0=\{3,\ldots,9\}$ belongs to $\F$ by shifting. Its individual contribution to the right-hand side is one, even if some other sets of its profile are absent. Thus $q>0$ and integrality gives the claim.
+\end{proof}
+By Lemma~\ref{transfer} every family with $\tau>3$ satisfies this strict bound. A family with a three-point cover is contained in the corresponding $\D_C$. This proves the maximum and equality cases at $29$ without making a shiftedness assumption on the initial family.
+\newpage
+\section{Passing to every ground-set size in rank seven}\label{sevenstep}
+Suppose $n\ge29$ and $\F$ is a shifted family of seven-sets on $n+1$ points with $\nu(\F)\le3$. Its deletion and link at the last point have matching number at most three. With the notation of Section~\ref{local},
+\[
+ q(\F)=q(\F_0)+q(\F_1),
+ \qquad e(\F)=e(\F_0)+e(\F_1),
+\]
+where $e$ counts the members avoiding the first three points. Here and below, each deficit uses the corresponding rank and ground-set size.
+
+The link has rank six and hence nonnegative deficit by the rank-six case of Theorem~\ref{main}. Any exterior member of $\F$ forces $E_0$ in the deletion. Lemma~\ref{split29} therefore propagates $q\ge1$ for every shifted family with an exterior, by induction. Lemma~\ref{transfer} gives the same inequality for every family with $\tau>3$. This completes the proof of Theorem~\ref{main}. The counting argument for the ordinary cases of Corollary~\ref{number} now gives $1$, $28$ and $\binom n3$ maximizers in rank seven for $n<28$, $n=28$ and $n\ge29$, respectively.
+
+\begin{theorem}\label{sevenrestricted}
+For $n\ge31$, among seven-uniform families with $\nu\le3$ and $\tau>3$ the maximum is
+\[
+ R(n,7)=\binom n7-\binom{n-3}7-\binom{n-10}6+1.
+\]
+Only the families $\mathcal H$ attain it, up to relabelling.
+\end{theorem}
+The complete examples on $27$ points also settle $n=28$ by the ordinary classification. The two cases not decided here are the restricted maxima for $n=29,30$. At $29$ points $\mathcal K$ has size $888{,}030$. At $30$ points $\mathcal H$ gives the lower bound $1{,}109{,}011$.
+
+\paragraph{Strategy.}
+In a shifted family write $h$ for the number of missing interior sets, so $q=h-e$. If $e=1$, Lemma~\ref{holes} gives $q\ge G(n,7)-1$. Equality forces the standard model by Lemma~\ref{oneout}. For $e\ge2$ we will show $q\ge G(n,7)$, including at the first ground-set size in the theorem. To obtain enough deficit in the first three steps after $29$, we charge holes in the link against several exterior members of the deletion. At $31$ we use an additional rank-six estimate.
+
+\paragraph{Blocking.}
+Fix the three centres $c_1,c_2,c_3$. A set $E$ outside them blocks a family if the family contains no three pairwise disjoint members all avoiding $E$. Each exterior member of $\F$ blocks $\F$. Every exterior member of $\F_0$ also blocks the link. Indeed three disjoint members of the link avoiding $E$ could be completed by three distinct unused points, allowing the last point itself, and shifting the other two additions. Together with $E$ this would give a forbidden matching.
+\newpage
+\section{Several blocking sets}\label{sevenholes}
+Benson~\cite{svrepair} obtained the same minimum for two centres and prescribed exterior members of a common size. The following three-centre version also allows a blocking set to have a different size from a member of the family.
+
+Let $K$ be a set disjoint from the three centres. Suppose an $s$-uniform family $\mathcal B$ on $n$ points, $s\ge2$, is blocked by $K\mathbin{\backslash}\{x\}$ for each of $a\ge1$ distinct points $x$ of $K$. Write
+\[
+ t=n-3-|K|,\quad k=s-2,\quad A=\binom t{k+1},\quad B'=\binom tk.
+\]
+Assume $t\ge3(k+1)$. Write $X$ for the number of missing sets of the form $\{c_i\}\cup Z$, where $Z$ is a $(k+1)$-set outside the centres and $K$. For each of the $a$ points $x$ write $U_x$ for the corresponding number with $Z$ replaced by a $k$-set and $x$ adjoined. These lists are disjoint.
+
+\begin{lemma}\label{several}
+The number of holes of $\mathcal B$ is at least
+\[
+ \min\{2A,A+aB'\}.
+\]
+\end{lemma}
+\begin{proof}
+Draw three disjoint $(k+1)$-sets $Z_i$ from the $t$ free points by a common random permutation. In each, distinguish a $k$-subset $Y_i$ using the same permutation. Call $\{c_i\}\cup Z_i$ the bare choice at centre $i$. At least one bare choice is missing. If exactly one is missing, say at $i$, the choice $\{c_i,x\}\cup Y_i$ must be missing too, for each specified $x$. Otherwise three disjoint members avoid $K\mathbin{\backslash}\{x\}$. By uniformity of each marginal,
+\[
+ X/A\ge1,\qquad X/A+U_x/B'\ge2 .
+\]
+If $X\ge2A$ we are done. Otherwise sum the second inequalities and minimize the resulting affine lower bound on $X+\sum_x U_x$ over $A\le X\le2A$. The minimum occurs at one of the endpoints.
+\end{proof}
+
+Since $A\ge2B'$, two witnesses give the lower bound $A+2B'$. In particular, if $\F$ is shifted of rank $r\ge2$ with $\nu(\F)\le3$ and at least two exteriors, it contains $E_0,E_1$ from Section~\ref{conds}. Their union has $r+1$ points. Taking $K=E_0\cup E_1$ gives, for $n\ge4r+1$,
+\[
+ h\ge D_r(n):=\binom{n-r-3}{r-1}+\binom{n-r-4}{r-2}.
+\]
+Indeed $t=n-r-4$ and Pascal's identity gives the formula. Thus $q\ge D_r(n)-e$. The same witnesses in a deletion will be used to charge holes in its link.
+\newpage
+\section{An induction for two or more exteriors}\label{inductionpair}
+Write $\mathsf M(n,r,d)$ for the assertion that every shifted $r$-graph with $\nu\le3$ and $e\ge2$ satisfies $q\ge D_r(n)-d$. An upper bound on $d$ often propagates unchanged.
+
+\begin{lemma}\label{manyup}
+Let $r\ge4$, $n\ge4r$. Suppose $\mathsf M(n,r,d)$ holds and every shifted family of rank $r-1$ on $n$ points with $\nu\le3$ and an exterior has deficit at least $G(n,r-1)-1$. Then $\mathsf M(n+1,r,d)$ holds.
+\end{lemma}
+\begin{proof}
+The deletion retains $E_0,E_1$. Put $t=n-r-4$. The required increment is
+\[
+ D_r(n+1)-D_r(n)=\binom t{r-2}+2\binom t{r-3}.
+\]
+If the link has no exterior, Lemma~\ref{several} for the link with $K=E_0\cup E_1$ gives this increment, since $t\ge3(r-2)$. Otherwise the hypothesis gives $\binom{t+2}{r-2}-1$, which exceeds or equals the required increment by Pascal's identity.
+\end{proof}
+
+\paragraph{Improving the estimate for rank six.}
+In ranks five and six the bounds already proved at $23$ and $26$ points imply $\mathsf M(23,5,365)$ and $\mathsf M(26,6,1821)$, respectively. Lemma~\ref{manyup} propagates the former. For $r=6$, consider the passage from $n$ to $n+1$ for $n=26,27,28$.
+
+If $e\le n+1$, use $q\ge D_6(n+1)-e$ directly. Otherwise a link with two or more exteriors contributes at least $D_5(n)-365$. If the link has at most one exterior, the deletion has more than $n$. Some exterior in it must omit one of $3,\ldots,7$, since there are at most $n$ choices of a sixth point. By shifting, the deletion contains each of $\{3,\ldots,9\}\mathbin{\backslash}\{x\}$ for $x=7,8,9$. Lemma~\ref{several} with these three witnesses gives a link deficit of at least $\min(2A,A+3B')-1$, with $t=n-10$ and $k=3$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $D_6(n+1)-D_6(n)$ & Link, $e_1\ge2$ & Link, $e_1\le1$ & Old $d$ & New $d$\\
+\midrule
+26&2,940&3,375&3,499&1,821&1,386\\
+27&3,740&4,327&4,419&1,386&799\\
+28&4,692&5,449&5,507&799&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each new $d$ covers the sparse case as well. Hence $\mathsf M(n,6,42)$ holds for every $n\ge29$, using Lemma~\ref{manyup} again.
+\newpage
+\section{Four marks and six witnesses}\label{fourmarks}
+We need more information about a six-uniform link with very few exterior members. Let $K$ be a nine-set avoiding the centres, $S\subset K$ with $|S|=4$, and $t=n-12$. The points of $S$ will be called marks.
+\begin{lemma}\label{markloss}
+Suppose $t\ge15$ and the six-uniform family $\mathcal B$ on $n$ points is blocked by each of the six sets ${K\mathbin{\backslash} R}$ for $R\in\binom S2$. Put $A=\binom t5$, $B'=\binom t4$, $C'=\binom t3$. Then the number of holes is at least
+\[
+ L(t)=\min\{3A,\ 2A+3B',\ A+4B'+6C'\}.
+\]
+\end{lemma}
+\begin{proof}
+Choose disjoint five-sets $Z_1,Z_2,Z_3$ from the $t$ free points, and within each $Z_i$ choose $Z_{i,j}$ of size $5-j$ for $j=0,1,2$. Make these choices by applying one uniform permutation of the free points to a fixed template. At centre $i$ and for $P\subset S$ of size at most two, the choice is
+\[
+  \{c_i\}\cup P\cup Z_{i,|P|}.
+\]
+Whenever the three choices use disjoint sets of marks with at most two marks in total, one choice is missing. Indeed the marks used lie in some $R\in\binom S2$, so otherwise three disjoint members would avoid $K\mathbin{\backslash} R$.
+
+For a fixed template placement let $u_j$ be the number of missing choices using $j$ marks, summed over the three centres and the $\binom4j$ choices of marks. We have $u_0\ge1$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $u_0=1$, the unique missing bare choice cannot be replaced by any marked choice. Thus $u_1\ge4$ and $u_2\ge6$.
+\item If $u_0=2$, consider one centre with a missing bare choice. Either all four singleton marks there are missing, or a singleton $x$ works. In the latter case each of the other three singleton marks must fail at the second missing centre, since the third centre can be used bare. Thus $u_1\ge3$.
+\item If $u_0=3$, the bare choices already contribute $3A$ to the sum below.
+\end{itemize}
+Consequently $Au_0+B'u_1+C'u_2\ge L(t)$. Take expectations. For each centre and fixed $P$, the free part is uniform on the appropriate layer. Multiplying by the layer size counts all holes of that type. Distinct types are disjoint, since both the centre and the intersection with $K$ can be read from the set. This proves the bound.
+\end{proof}
+
+\begin{corollary}\label{exactmarks}
+For every $t\ge15$, the minimum number of holes under the six blocking conditions of Lemma~\ref{markloss} is exactly
+\[
+ L(t)=\min\{3A,\ A+4B'+6C'\}.
+\]
+It is attained by a subfamily of the three stars.
+\end{corollary}
+\begin{proof}
+If $t\le19$ then $A\le3B'$, so the middle term in the lemma is at least $3A$. For $t\ge20$ we have $A\ge3B'$ and $B'\ge3C'$, so the middle term is at least $A+4B'+6C'$.
+
+Start with $\D$. First try removing all the bare choices at all three centres. This costs $3A$. Three disjoint remaining members each use exactly one centre. If all avoid $K\mathbin{\backslash}R$, each must use a different mark in $R$, impossible since $|R|=2$.
+
+Alternatively, at just one centre remove the choices with zero, one or two marks and all other points free. The cost is $A+4B'+6C'$. Every disjoint triple avoiding $K\mathbin{\backslash}R$ would need one of the removed choices at this centre.
+\end{proof}
+\newpage
+\section{The restricted maximum from 32 points}\label{sevenend}
+We prove Theorem~\ref{sevenrestricted} for $n\ge32$. Consider a shifted family of seven-sets on $n+1$ points with $e\ge2$ and $\nu\le3$, for $n=29,30,31$. Let $e_i$ be the exterior counts in the deletion and link. If $e\le7n+1$, Section~\ref{sevenholes} gives $q\ge D_7(n+1)-7n-1$.
+
+Otherwise, if $e_1\ge2$, the link contributes at least $D_6(n)-42$. If $e_1\le1$, we have $e_0>7n$. Some exterior in the deletion then uses at most five points of $\{3,\ldots,9\}$. Indeed a member using six or more can be specified by one of seven choices of a six-subset and one additional point. Put
+\[
+  K=\{3,\ldots,11\},\qquad S=\{8,9,10,11\}.
+\]
+The chosen exterior dominates $\{3,4,5,6,7,10,11\}$ coordinatewise, hence dominates every $K\mathbin{\backslash} R$ for $R\in\binom S2$. Shifting puts these six witnesses in the deletion. Lemma~\ref{markloss} gives a link deficit of at least $L(n-12)-1$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Sparse bound & $D_6(n)-42$ & $L(n-12)-1$ & Added & Total at $n+1$\\
+\midrule
+29&50,184&19,338&18,563&18,563&18,564\\
+30&69,557&25,152&25,703&25,152&43,716\\
+31&94,744&32,277&32,945&32,277&75,993\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column starts with $q\ge1$ at $29$ by Lemma~\ref{split29} and adds the smaller of the two link bounds. The deletion still has $e_0\ge2$, so induction applies. The sparse bound already exceeds the required total in each row.
+
+Since $D_7(32)=94{,}962$, we have $\mathsf M(32,7,18\,969)$. By Lemma~\ref{manyup} this persists for all $n\ge32$. Now $\binom{n-11}5\ge\binom{21}5=20{,}349$, so two or more exteriors force $q\ge G(n,7)$. With exactly one exterior, equality at $q=G(n,7)-1$ forces the shifted Hilton--Milner example by Lemma~\ref{oneout}. Lemma~\ref{transfer} and reversal as in Section~\ref{hmrev} give the result for arbitrary families. The count is $\binom n2(n-2)\binom{n-3}7$ as in Section~\ref{numsec}.
+
+\paragraph{Two counting intervals.}
+For $n=30,31$ the last column for the step ending at $n$ gives $q\ge18{,}564$ and $q\ge43{,}716$, respectively, for two or more exteriors. With just one exterior, $G(n,7)-1$ is larger in both cases. Lemma~\ref{transfer} gives these bounds for all families with $\tau>3$. Above the resulting upper bounds every family therefore has a unique covering triple, by the separation argument of Section~\ref{allcounts}. Hence
+\[
+\begin{aligned}
+N(30,7,m)&=4060\binom{1{,}147{,}770}m &&(m\ge1{,}129{,}207),\\
+N(31,7,m)&=4495\binom{1{,}445{,}535}m &&(m\ge1{,}401{,}820).
+\end{aligned}
+\]
+Section~\ref{closing31} extends both intervals and reaches the exact restricted maximum for $n=31$.
+
+At $32$ points the ordinary and restricted maxima are $1{,}805{,}076$ and $1{,}730{,}464$, respectively. Exactly $23{,}224{,}406{,}400$ labelled families attain the restricted one.
+\newpage
+\section{An auxiliary bound on six-sets}\label{window}
+To reach $31$ points, we use information that the unconditional rank-six bound does not capture. In the rest of the proof of Theorem~\ref{sevenrestricted}, put
+\[
+ U=\{3,4,5,6,11,12\},\qquad V=U\cup\{13\}.
+\]
+\begin{lemma}\label{auxsix}
+A shifted family $\mathcal B$ of six-sets on $29$ points with $\nu(\mathcal B)\le3$ and $U\in\mathcal B$ has at most $220{,}650$ members. Equivalently, its deficit is at least $24{,}140$.
+\end{lemma}
+\begin{proof}
+Use the block system of Section~\ref{blocksec}, with three singletons followed by thirteen pairs. There are $33{,}137$ profiles representing $\binom{29}6=475{,}020$ individual sets. Separate the two cases according to membership of
+\[
+ Y=\{3,4,9,10,15,16\}.
+\]
+Both $U$ and $Y$ consist of three whole pairs. In the order of the certificate files, their profile indices are $12{,}705$ and $12{,}103$, respectively. For the first case, prescribe only $Y$ as present. In the second, prescribe $U$ as present and $Y$ as absent. Here are the two certificates, using $D=10^9$ and the tests of Section~\ref{conds}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Branch & Individual zeros & Rows & Bit assignments over rows\\
+\midrule
+$Y\in\mathcal B$ &124,337&48,923&400,777,216\\
+$Y\notin\mathcal B$ &199,296&36,454&298,631,168\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case deduct $24{,}139{,}010{,}000{,}000$ from the initial coefficient at the prescribed present profile. The coefficient test leaves $c_p\ge w_p$ for every free profile, so $Dq\ge24{,}139{,}010{,}000{,}000$. Thus $q\ge24{,}140$ by integrality. The reference family has size $\binom{29}6-\binom{26}6=244{,}790$.
+\end{proof}
+
+\paragraph{When is the hypothesis forced?}
+For a shifted family of rank $s\in\{6,7\}$ on $n\ge s+7$ points, suppose
+\[
+ e> \binom85\binom{n-8}{s-5}.
+\]
+Some exterior then contains at most four points from $\{3,\ldots,10\}$. Otherwise mark five points in this interval and choose the other $s-5$ outside the marked points and the three centres. This counts every exterior at least once. Such an exterior dominates $U$ in rank six, or $V$ in rank seven, in coordinatewise order. Hence the corresponding set is present. For smaller exterior counts we use the next lemma.
+\newpage
+\section{Seven marks and thirty-five witnesses}\label{prefixes}
+Let $K$ be an eleven-set avoiding the three centres and let $S\subset K$ have size seven. A six-uniform family $\mathcal B$ on $n=29$ or $30$ points has $t=n-14$ free points outside the centres and $K$.
+
+\begin{lemma}\label{sevenmarks}
+If $\mathcal B$ is blocked by $K\mathbin{\backslash}R$ for every $R\in\binom S4$, it has at least $26{,}313$ holes for $t=15$ and at least $33{,}628$ for $t=16$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{markloss}, choose three disjoint five-sets of free points and subsets $Z_{i,j}$ of sizes $5-j$, now for $0\le j\le4$. Use a common uniform permutation of the free points. Independently, assign the marks by a uniform bijection to the positions $0,\ldots,6$. Give the three centres the respective lists of positions
+\[
+ (0,3,4,6),\qquad (1,4,5,6),\qquad (2,5,3,6).
+\]
+Write $P_{i,j}$ for the marks in the first $j$ places of list $i$. Two prefixes in different lists of combined length at most four are disjoint. Indeed, the first occurrences of a shared position have one-based indices with sum at least five.
+
+Let $a_i$ be the least $j$ for which $\{c_i\}\cup P_{i,j}\cup Z_{i,j}$ is a member, or five if there is none. We have $\sum_i a_i\ge5$. Otherwise the three first present choices are disjoint and their marks lie in some four-set $R\subset S$. This contradicts the blocking condition for $K\mathbin{\backslash}R$.
+
+For $0\le a\le5$ put
+\[
+ H_t(a)=\sum_{j=0}^{a-1}\binom7j\binom t{5-j}.
+\]
+For each $i,j$, the choice is uniform among exactly $\binom7j\binom t{5-j}$ sets. Those classes are disjoint for different $i$ or $j$. Since every choice with $j<a_i$ is missing, the expected sum $\sum_i H_t(a_i)$ is at most the number of holes. The partial sums are
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$t$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+15&0&3,003&12,558&22,113&25,788&26,313\\
+16&0&4,368&17,108&28,868&33,068&33,628\\
+\bottomrule
+\end{tabular}
+\end{center}
+To minimize this nondecreasing sum it suffices to check triples of total five. In decreasing order they are $(5,0,0)$, $(4,1,0)$, $(3,2,0)$, $(3,1,1)$ and $(2,2,1)$. In both rows the minimum occurs at $(5,0,0)$.
+\end{proof}
+For a seven-uniform deletion containing $V$, take $K=\{3,\ldots,13\}$ and $S=\{7,\ldots,13\}$. Every $K\mathbin{\backslash}R$ in the lemma is dominated by $V$. Thus each belongs to the deletion and blocks the link.
+\newpage
+\section{Closing the restricted case on 31 points}\label{closing31}
+Let $\F$ be shifted on $31$ points with rank seven, $\nu(\F)\le3$ and $e\ge2$. We prove
+\[
+ q(\F)\ge G(31,7)=\binom{21}6=54{,}264.
+\]
+If $e\le15{,}504$, the two-witness bound of Section~\ref{sevenholes} gives $h\ge D_7(31)=69{,}768$, as required. Otherwise $e>56\binom{23}2=14{,}168$, so $V\in\F$ by Section~\ref{window}. Split at point $30$ into the deletion $\mathcal A$ and the link $\mathcal B$. All sections below are shifted and have matching number at most three, by the same link argument as in Section~\ref{sevenstep}.
+
+\paragraph{The deletion contributes at least $24{,}140$.}
+Split $\mathcal A$ at point $29$. Its deletion has nonnegative deficit by Theorem~\ref{main}. If its six-uniform link has more than $56\cdot21=1176$ exteriors, it contains $U$ and Lemma~\ref{auxsix} applies. Otherwise $V$ is still present in the deletion and Lemma~\ref{sevenmarks} gives the link deficit at least $26{,}313-1176>24{,}140$.
+
+\paragraph{The link contributes at least $30{,}124$.}
+If $\mathcal B$ has at most $56\cdot22=1232$ exteriors, Lemma~\ref{sevenmarks} applies with $t=16$ and gives $q(\mathcal B)\ge33{,}628-1232=32{,}396$. Otherwise $\mathcal B$ contains $U$. Split it at point $29$. Its deletion contains $U$ and has deficit at least $24{,}140$ by Lemma~\ref{auxsix}. Its link has rank five. With an exterior the rank-five bound gives deficit at least $\binom{21}4-1=5984$. Without one, use $K=\{3,\ldots,9\}$. The three sets $K\mathbin{\backslash}\{x\}$ for $x=7,8,9$ are dominated by $U$ and block this link. Lemma~\ref{several} then gives at least
+\[
+  \min\left\{2\binom{19}4,\ \binom{19}4+3\binom{19}3\right\}=6783
+\]
+holes and the same deficit. This proves $q(\mathcal B)\ge24{,}140+5984$.
+
+\paragraph{Conclusion.}
+The deficits add to at least $24{,}140+30{,}124=54{,}264$. The one-exterior argument and the reversal in Section~\ref{sevenend} now finish Theorem~\ref{sevenrestricted} at $31$. Here the maximum without a three-point cover is $1{,}391{,}272$. Its labelled multiplicity is
+\[
+  \binom{31}2\cdot29\binom{28}7=15{,}966{,}779{,}400.
+\]
+Consequently Theorem~\ref{totalcount} applies from this size on $31$ points, including the first size itself.
+
+\paragraph{A longer interval on 30 points.}
+The deletion argument also improves the first interval of Section~\ref{sevenend}. For a shifted family on $30$ points with $e\ge2$, if $e\le56\binom{22}2=12{,}936$ then $q\ge50{,}388-12{,}936$. Otherwise $V$ is present and the six-uniform link costs at least $24{,}140$ as above. The deletion still contains $V$, so its deficit is at least one by Lemma~\ref{split29}. Thus $q\ge24{,}141$ in either case. One exterior costs at least $38{,}759$. By transfer the restricted maximum is at most $1{,}123{,}629$, so
+\[
+  N(30,7,m)=4060\binom{1{,}147{,}770}m\qquad (m\ge1{,}123{,}630).
+\]
+\newpage
+\section{Prior results for rank five}\label{prior}
+Jung's Theorems~1 and~2~\cite{jung} already give both rank-five values. We use our own certificates. This section documents a separate implication for the ordinary case. On 11 December 2026 two GitHub contributions by \texttt{jaredsaintaubin} provided a rank-four input and lifting argument~\cite{omaa}, and a numerical inequality on twenty points~\cite{omab}. We record below how the latter inequality, Kruskal--Katona and the small-rank bounds imply the critical rank-five maximum. Our Lean proof of that maximum uses the direct certificate of Section~\ref{finite}.
+
+Take a shifted family of five-sets on $21$ points with $\nu\le3$. Let $x<y$ be the last two points and let $M$ be the number of missing five-sets in the remaining $19$ points. Let $b,c,d$ count members meeting $\{x,y\}$ in $\{x\},\{y\},\{x,y\}$ respectively. Shifting gives $b\ge c$. Applying the certificate from~\cite{omab} to the deletion of $y$ gives
+\[
+  546 b\le257 M.
+\]
+Indeed the uncancelled coefficients are $\binom{16}{5}$ and $\binom{19}{4}-\binom{16}{4}$. The independent arithmetic replay in the supplement checks all $11{,}442$ rows.
+
+Delete $x,y$ from the $d$ members using both. The resulting triples contain no matching of four, since eight distinct points could be added back by shifting. Thus $d\le B(19,3)=409$. Every four-set containing such a triple can accompany $x$. Complement within the $19$-point core and apply Kruskal--Katona~\cite{kk}. If
+\[
+ d=\binom{a_{16}}{16}+\binom{a_{15}}{15}+\cdots+\binom{a_j}{j},
+ \qquad a_{16}>a_{15}>\cdots>a_j\ge j,
+\]
+then $b\ge L(d)=\sum_{t=j}^{16}\binom{a_t}{t-1}$, with $L(0)=0$. This gives
+\[
+ |\F|\le 11628-\lceil546 b/257\rceil+2b+d
+      \le 11628-\lceil546 L(d)/257\rceil+2L(d)+d .
+\]
+The second inequality holds because the first expression is nonincreasing in $b$. The maximum over $0\le d\le409$ is $11{,}781$, attained at $d=409$ and $L(d)=2056$. This is a $410$-step integer check using greedy binomial expansion. The link induction gives the larger values of $n$.
+
+\paragraph{Scope of the attribution check.}
+A result for rank six with \emph{three} forbidden members, and one for rank four with arbitrary matching number, answer different specializations. We checked the Open Math Agents tree at \texttt{295d2d7708fb} and the relevant proposed changes. A missing entry in a tracker is insufficient evidence of novelty.
+
+\newpage
+\section{Reproducing the computation}\label{repeat}
+Each compressed file is ASCII text in gzip format. The header records the rank, the forbidden matching size, the number of points, $D$, $d$, and a string of block sizes. The remaining lines contain a positive integer $h$, a type and the profile indices, left side first. A checker enumerates every profile from the header and reconstructs its sign, weight and forced-zero status.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Type & Entries & Multiplicities for the deadline test\\
+\midrule
+0 & $u,v$ & Order, same sign\\
+1, 2, 3 & $u,v$ & $(1,3)$, $(2,2)$, $(3,1)$, respectively\\
+4, 5 & $u,v,w$ & $(2,1,1)$, $(1,2,1)$, respectively\\
+6 & $u,v,w,a$ & $(1,1,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two calculation paths are the block test in \texttt{criterio.py} and the expanded test in \texttt{elementos.cpp}. From \texttt{cuatro}, use Python 3.11 or later and a C++17 compiler with 128-bit integer support. The root script \texttt{check.py} handles the macOS SDK include path automatically.
+\begingroup\small
+\begin{verbatim}
+set -e
+c++ -O3 -std=c++17 elementos.cpp -o elementos
+for r in 3 4 5 6; do
+    f="k4r${r}m.txt.gz"
+    python3 criterio.py "$r" "$f"
+    gzip -dc "$f" | ./elementos "$r"
+    python3 controles.py "$r" ./elementos "$f"
+done
+\end{verbatim}
+\endgroup
+The last command checks rejection of six deliberately corrupted copies. The filenames for the smaller certificates used in the initial formalization are \texttt{k4r3b.txt.gz}, \texttt{k4r4b.txt.gz}, \texttt{k4r5b.txt.gz} and \texttt{k4r6.txt.gz}. These have $216$, $1{,}394$, $8{,}759$ and $49{,}321$ rows respectively, with $d=2{,}000$. They give the same maximum and a weaker factor of $50{,}000$ in~\eqref{shift}.
+
+\paragraph{Search and verification.}
+A linear program separating violated rows generated candidates. Rounded weights on the longer rows were fixed, and an integer flow on the two-entry rows repaired the remaining coefficient deficits. The choice of search solver, its stopping rule, the accuracy of its numerical optimum and the completeness of its separation oracle play no role in the proof. Only the displayed row rules and the final integer coefficient comparisons are needed.
+
+\newpage
+\section{Reproducing the conditional calculations}
+The files \texttt{k4r}$r$\texttt{s-}\emph{branch}\texttt{.txt.gz} have an extended header. After the same first six fields come $U$, the distinguished profile $I$, the length of $P$, its indices, the length of $N$ and its indices. Entries of the two lists are indexed from zero. For row types $7+4j+t$, append entry $j$ of $P$ before testing deadlines. For $t=0,1,2,3$ use multiplicities
+\[
+ (1,1,2),\quad (2,1,1),\quad (1,2,1),\quad (1,1,1,1)
+\]
+respectively. The appended entry does not participate in the coefficient update. Other types use the preceding table. All profile numbers and every required rank, ground-set size, threshold and literal branch membership are checked in both implementations.
+
+\begingroup\small
+\begin{verbatim}
+set -e
+python3 ramas.py
+python3 segundo.py
+c++ -O3 -std=c++17 segundo.cpp -o segundo
+for f in k4r?s-*.txt.gz; do
+    key=${f#*-}
+    gzip -dc "$f" | ./segundo "${key%.txt.gz}"
+done
+python3 alterar.py ./segundo
+\end{verbatim}
+\endgroup
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Part&Files&Rows&Expanded instances\\
+\midrule
+Rank six and auxiliary checks at $26$&11&538,756&287,158,784\\
+Smaller ranks and the pair check at $16$&24&106,268&19,636,335\\
+Near-complete family thresholds&8&330,847&155,072,960\\
+\midrule
+Total&43&975,871&461,868,079\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the $43$ files we tested seven deliberate corruptions. Both implementations rejected all $301$ altered files. These controls are checks on the software. The proof obligations are the row tests, coverage of the branches, and final coefficient bounds.
+
+Lean uses $35$ of these tables, with $673{,}377$ input rows. In eight branches the stronger thresholds together with the support argument of Section~\ref{close} imply the earlier bounds. Both arithmetic checkers replay the eight weaker tables as well. No optimizer is required.
+\newpage
+\section{Reproducing the calculation for seven-sets}\label{sevencheck}
+The directory \texttt{seven} contains the two certificates for Lemma~\ref{split29}. In order, the block sizes are three ones, eleven twos and four ones. Thus all $2^{11}=2048$ simultaneous swaps are used. The first pair is $\{3,4\}$ and the last is $\{23,24\}$. The first singleton after the pairs is $25$. The two files have the same ordering of profiles.
+
+\begingroup\small
+\begin{verbatim}
+set -eu
+d=$(mktemp -d)
+a=certificados/presente2052.txt.gz
+b=certificados/ausente_final.txt.gz
+python3 -B verify29.py yes "$a"
+python3 -B verify29.py no "$b"
+c++ -O3 -std=c++17 check29.cpp -o "$d/check"
+gzip -dc "$a" | "$d/check" yes
+gzip -dc "$b" | "$d/check" no
+\end{verbatim}
+\endgroup
+
+The Python checker tests inequalities by profile. The C++ checker enumerates the $1{,}560{,}780$ individual sets and checks the coupled instances. In the table of Section~\ref{seven}, the zero column counts individual coordinates that the C++ test can discard. A profile containing both fixed and free coordinates can still need a positive residual coefficient. The two files contain $388{,}743$ weighted rows and expand to $796{,}145{,}664$ instances in all.
+
+\paragraph{Conversion to formal proofs.}
+The Lean proofs keep a ledger of upper bounds on family size. They use the order relation to move coefficients to the prescribed coordinate before accounting for its value. This adds $1{,}533$ rows in the present branch and $4{,}720$ in the absent branch. With these rows the totals are $170{,}237$ and $224{,}759$. The final numerators before division by $10^8$ are
+\[
+  90{,}092{,}898{,}999{,}999
+  \quad\text{and}\quad
+  90{,}298{,}000{,}000{,}000 .
+\]
+The first rounds down to $900{,}928$. In the second, the module \texttt{MargenTestigo} removes one unit of the numerator for an individual exterior member. This works even if the remaining orientations of its profile are absent. It gives the strict inequality needed for the equality statement.
+
+\paragraph{Full replication.}
+From \texttt{seven}, the command \texttt{python3 -B reproduce.py} checks $24$ damaged inputs in both programs and regenerates $611$ Lean sources. The pivot is a device for producing short enough certificates. The only property required of the two branches together is that they cover every shifted family with an exterior. There is no assumption that the pivot is typical of exterior members.
+\newpage
+\section{Formal verification and provenance}\label{formalreview}
+
+\paragraph{Results through rank six.}
+In \texttt{formal}, the module \texttt{Completo} is the root of a project with $706$ Lean modules. The proofs cover Theorem~\ref{main} through rank six, Theorems~\ref{best}, \ref{second}, \ref{real} and~\ref{weightdistance}, Proposition~\ref{stab} and Corollaries~\ref{layers} and~\ref{number}. The theorem \texttt{six\_pair} gives both values on $25$ points. The theorem \texttt{six\_classification} spells out the restricted equality cases in rank six. The namespace \texttt{StatementCheck} restates both maxima in terms of indexed choices of four groups.
+
+\paragraph{Statement.}
+\texttt{Enunciado} uses the definitions from \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1020.lean}{Google DeepMind's Formal Conjectures, problem 1020}, under Apache 2.0. The left shifts adapt Bence-Muk's MIT-licensed code. Both notices are included. \texttt{Articulo} proves optimality and the restricted theorem. \texttt{Rango25}, \texttt{Corolarios} and \texttt{Completo} cover equality and counting. In particular \texttt{conjecture\_three} also imposes $\nu=3$. See \texttt{Exactitud}, \texttt{Cuadratica} and \texttt{FactorParticion} for real weights.
+
+\paragraph{Seven-sets and enumeration.}
+The directory \texttt{additional} contains the proof of Theorem~\ref{totalcount} and the extension to seven-sets. The two certificate proofs share the profile calculation. \texttt{PresentResult} and \texttt{AbsentResult} give the two implications in Lemma~\ref{split29}. The module \texttt{Conclusion} combines these cases in \texttt{finite29}. The theorem \texttt{erdos\_1020\_7\_4} is the rank-seven instance in the notation of Formal Conjectures. For a statement without this notation see \texttt{seven\_literal}. The two additional certificates in Section~\ref{window} are checked in \texttt{LinkHighResult} and \texttt{LinkLowResult}. In \texttt{Remate31}, \texttt{value\_from31} and \texttt{classify\_from31} give Theorem~\ref{sevenrestricted}. For the counts see \texttt{total25}, \texttt{labelled30}, \texttt{labelled31} and \texttt{count\_from31}.
+
+\paragraph{Trust boundary.}
+We use Lean 4.33.1. The kernel checks the certificate terms, including profile coverage, prefix tests and integer sums. The standard axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No optimizer, code generator or conjecture enters as an assumption. Section~\ref{prior} documents independent prior work outside the proof. A successful formal check still requires a reader to compare each formal statement with its mathematical interpretation.
+
+\paragraph{Preparation.}
+OpenAI Codex developed the proofs, computations, formalizations and draft under the direction of Javi Lopez. External peer review is pending.
+\newpage
+\pdfbookmark[1]{References}{references}
+\begingroup\normalsize
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{erdos} T. F. Bloom, editor. \href{https://www.erdosproblems.com/1020}{\emph{Erdős Problem \#1020}}. Erdős Problems.
+\bibitem{fk} P. Frankl and A. Kupavskii. \emph{Families with no $s$ pairwise disjoint sets}. \href{https://arxiv.org/abs/1607.06122v2}{arXiv:1607.06122v2}. See Conjecture~3 and Section~2.3.
+\bibitem{glm} M. Guo, H. Lu and D. Mao. \emph{A stability result on matchings in 3-uniform hypergraphs}. \href{https://arxiv.org/abs/2103.15127v2}{arXiv:2103.15127v2}, Theorem~1.3.
+\bibitem{blin} V. Blinovsky. \emph{Erdös's Matching Conjecture and $s$-wise $t$-intersection Conjecture via Symmetrical Smoothing Method}. \href{https://arxiv.org/abs/1402.1505v4}{arXiv:1402.1505v4}, Lemma~1.
+\bibitem{hhl} J. Hou, C. Hu and X. Liu. \emph{The Erdős Matching Conjecture for $4$-uniform hypergraphs}. \href{https://arxiv.org/abs/2605.26060v2}{arXiv:2605.26060v2}.
+\bibitem{bm} D.-A. Bence-Muk. \emph{The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases $r=4,5$ and $6$}. \href{https://arxiv.org/abs/2612.17085v1}{arXiv:2612.17085v1}.
+\bibitem{omaa} \texttt{jaredsaintaubin}. \href{https://github.com/lefttosolve2/open-math-agents/pull/252876}{Open Math Agents, pull request \#252876}. See the \href{https://github.com/lefttosolve2/open-math-agents/blob/9e198d679a8fbfcbccb2a0f48dac588a5a83b695/proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean}{rank-four file and lifting argument}, 11 December 2026.
+\bibitem{omab} \texttt{jaredsaintaubin}. \href{https://github.com/lefttosolve2/open-math-agents/pull/253987}{Open Math Agents, pull request \#253987}. See the \href{https://github.com/lefttosolve2/open-math-agents/blob/9e198d679a8fbfcbccb2a0f48dac588a5a83b695/proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H3.R1.H3.R1.H1.lean}{rank-five certificate}, 11 December 2026.
+\bibitem{jung} H. C. Jung. \emph{One point past the partition. Sharp Erdős matching bounds for five-sets}. \href{https://doi.org/10.5281/zenodo.25082789}{Zenodo 25082789}, 11 December 2026. Theorems~1 and~2.
+\bibitem{ekr} P. Erdős, C. Ko and R. Rado. Intersection theorems for systems of finite sets. \emph{Q. J. Math.} \textbf{12} (1961), 313--320. For the uniqueness statement see also the introduction of P. Frankl, \emph{On intersecting families of finite sets}.
+\bibitem{kk} O. Serra and L. Vena. \emph{Extremal families for the Kruskal--Katona theorem}. \href{https://arxiv.org/pdf/2304.05145v1\#page=2}{arXiv:2304.05145v1}, Theorem~1, with $i=1$.
+\bibitem{counting} J. Balogh, S. Das, H. Liu, M. Sharifzadeh and T. Tran. \emph{Structure and Supersaturation for Intersecting Families}. \href{https://arxiv.org/abs/1802.08018}{arXiv:1802.08018}, Theorem~1.5.
+\bibitem{svrepair} S. Benson (\texttt{Svyable}). \emph{Atlas 339}. \href{https://github.com/Svyable/500/pull/93}{Uniform sharp repair for a common top of outside edges} and \href{https://github.com/Svyable/500/pull/102}{the extension to both regimes}. GitHub, 14 December 2026. See \href{https://github.com/Svyable/500/blob/552c5b7e5556890f6e188e0551c87e08fc1787ff/novel/339-uniform-top-repair/AllRangeTopRepair.lean\#L459-L468}{\texttt{sharp\_all\_range}}.
+\end{thebibliography}
+\endgroup
+\end{document}

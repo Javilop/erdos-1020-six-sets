@@ -1,0 +1,6 @@
+5 margen rechazada por ambos
+5 peso rechazada por ambos
+5 índice rechazada por ambos
+5 lado rechazada por ambos
+5 tipo rechazada por ambos
+5 corte rechazada por ambos

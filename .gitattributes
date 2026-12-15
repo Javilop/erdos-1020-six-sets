@@ -1,0 +1,20 @@
+# Preserve the byte-level checksums on every platform.
+* -text
+*.pdf binary
+*.gz binary
+formal/Imp*.lean linguist-generated=true
+formal/Caso5*.lean linguist-generated=true
+formal/Caso6*.lean linguist-generated=true
+formal/Recibos7.lean linguist-generated=true
+formal/Partir[2-6].lean linguist-generated=true
+formal/Base[23].lean linguist-generated=true
+formal/Clases4.lean linguist-generated=true
+formal/Margen[56].lean linguist-generated=true
+formal/Inicio7.lean linguist-generated=true
+formal/Salida7.lean linguist-generated=true
+additional/Grid*.lean linguist-generated=true
+additional/Present*.lean linguist-generated=true
+additional/Absent*.lean linguist-generated=true
+additional/SixGrid*.lean linguist-generated=true
+additional/LinkHigh*.lean linguist-generated=true
+additional/LinkLow*.lean linguist-generated=true

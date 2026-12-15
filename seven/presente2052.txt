@@ -1,0 +1,3 @@
+c9feb50b66a0d9769dec491fe6a04d9378af96f80f948e3e0f9b8454fec28c58  presente2052.txt.gz
+ok presente2052.txt.gz P [24661] N [] tipos [81810, 2264, 20718, 3675, 28565, 13367, 3375, 4826, 4382, 1333, 4389] filas 168704 premio 205101000000 D 100000000
+r=7 conjuntos=1560780 fijos individuales=354541 grupos=133167 filas=168704 permutaciones=2048 instancias=345505792 rama=yes cota=900928 OK

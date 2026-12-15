@@ -1,0 +1,3 @@
+sha256 ad55c96a1e07e6f559a88dd3fc7c7693758b88bfc29253d15308ffb4d9f88d1b
+r 4 n 17 objetivo 1379 perfiles 780 fijos 103 conjuntos 2380 fijos reales 340
+filas [306, 41, 161, 51, 617, 281, 938] 2395 margen residual mínimo 0 certificado válido

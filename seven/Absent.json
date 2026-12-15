@@ -1,0 +1,11 @@
+{
+  "groups": 145,
+  "limit": 260,
+  "numerator": 90298000000000,
+  "per": 6,
+  "rows": 224759,
+  "scale": 100000000,
+  "sha256": "bab0028c2cbc47c08e1bdcb1dd5c094fe2101d59cedf218d242db5a30595a46d",
+  "strict": true,
+  "target": 902979
+}

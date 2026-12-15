@@ -1,0 +1,3 @@
+bab0028c2cbc47c08e1bdcb1dd5c094fe2101d59cedf218d242db5a30595a46d  ausente_final.txt.gz
+ok ausente_final.txt.gz P [] N [24661] tipos [91644, 3127, 13184, 3526, 74282, 25316, 8960] filas 220039 premio 0 D 100000000
+r=7 conjuntos=1560780 fijos individuales=191972 grupos=133167 filas=220039 permutaciones=2048 instancias=450639872 rama=no cota=902980 OK

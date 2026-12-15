@@ -1,0 +1,5 @@
+KS(5,3) sha256 1900f4d5943c2f721326b50e6ebfc9c14a022b5523ac1f7e63e14e36276b6027
+counts shL, shM, force [2230, 6800, 2412] total 11442
+unfixed links 2907 minimum residuals 0 0
+546 * |link| <= 257 * |missing|
+KK values checked 410 best bound, d, b (11781, 409, 2056)
